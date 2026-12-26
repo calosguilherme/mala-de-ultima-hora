@@ -115,10 +115,11 @@ canvas{position:absolute;inset:0;touch-action:none}
 /* lancheira, bolsa, figurino */
 #rodape .lan:before{background:var(--rosa)!important;color:#fff;font-size:22px;line-height:20px}#b-improvisa.lan{background:#8FA2C8;text-shadow:0 2px 0 #5D6A96}
 .lanches{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px;max-height:212px;overflow:auto}.lanches button{position:relative;width:98px;min-height:92px;background:#fff;border:3px solid var(--tinta);border-radius:14px;font-size:14px;line-height:1.05;padding:6px 3px 4px;box-shadow:0 3px 0 rgba(27,42,91,.25);display:flex;flex-direction:column;align-items:center;gap:3px}.lanches i{position:absolute;right:5px;top:4px;font-style:normal;font-size:14px;color:#4A5A92}
-.peca .qt{position:absolute;right:7px;top:5px;font-weight:400;font-size:17px;color:var(--azul2)}.peca.lan small,.pod{display:block;font-size:13px;color:#4A5A92;margin-top:2px}.peca.zerado svg{opacity:.45}.topo-t.longo{font-size:min(9.4vw,40px);white-space:nowrap}.larga small.pod{color:var(--azul2);font-size:15px}.dica-g{margin:12px 0 0!important;font-size:15px!important}
+.peca .qt{position:absolute;right:7px;top:5px;font-weight:400;font-size:17px;color:var(--azul2)}.peca small,.pod{display:block;font-size:13px;color:#4A5A92;margin-top:2px}.peca.zerado svg{opacity:.45}.topo-t.longo{font-size:min(9.4vw,40px);white-space:nowrap}.larga small.pod{color:var(--azul2);font-size:15px}.dica-g{margin:12px 0 0!important;font-size:15px!important}
 .recado{display:flex;flex-wrap:wrap;gap:6px 9px;justify-content:center;font-size:23px;margin:8px 0 4px}.recado .nao{color:#8390B8;letter-spacing:2px}
 .fig{align-items:center}.fig-l{flex:none;height:92px;margin:-6px 0 -8px}.fig-l svg{height:100%;width:auto}.fig .btn{width:84px;flex:none;padding:3px 4px 0}.bolas{display:inline-flex;gap:3px;vertical-align:-2px}.bolas i{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--tinta);background:#fff}.bolas i.on{background:var(--sol)}
-.ganhou-l{display:flex!important;align-items:center;gap:12px;padding:6px 16px!important;margin:-4px auto 16px;font-size:19px;width:max-content;max-width:100%;animation:pula .4s .5s backwards}.ganhou-l small{display:block;font-size:14px;color:#4A5A92}
+.repetida{text-align:center;font-size:17px;line-height:1.25;margin-bottom:18px;color:#4A5A92;animation:pula .4s .3s backwards}.repetida b{display:block;font-weight:400;font-size:21px;color:var(--tinta)}
+.ganhou-l{display:flex!important;align-items:center;gap:12px;padding:6px 16px!important;margin:-4px auto 16px;font-size:19px;width:max-content;max-width:100%;animation:pula .4s .5s backwards}.ganhou-l.tat>svg{flex:none;width:58px;height:58px}.ganhou-l small{display:block;font-size:14px;color:#4A5A92}
 
 /* vida: piscar, respirar, cabelo no vento (fora do tabuleiro, que fica parado para poupar bateria) */
 .inicio .olhos,.palco .olhos,.danca .olhos,.espelho .olhos,.pg-mary .olhos{animation:pisca-olho 4.3s infinite;transform-box:fill-box;transform-origin:50% 55%}.m .olhos,.espelho div .olhos{animation-delay:1.1s!important}
@@ -823,10 +824,14 @@ globalThis.NOVELA = {
   /* mãos: 0,0 é o pulso, apontando para cima */
   function mao(tipo, c, lado = 1, unha) {
     const cu = unha === 1 ? ESC2 : unha;
-    const pontas = unha ? { aberta: [[-8, -20], [-2, -24], [5, -22], [11, -15]], paz: [[-8, -25], [7, -25]], aponta: [[-4, -26]], punho: [] }[tipo].map(([x, y]) => O(x, y + .3, 2.1, cu)).join('') : '';
-    const dedo = { aberta: 'M-5-11L-8-20M-1-13L-2-24M4-12L5-22M7-8L11-15', paz: 'M-3-12L-8-25M3-12L7-25', aponta: 'M-3-12L-4-26', punho: '' }[tipo], pol = tipo === 'aberta' ? 'M-6-4L-14-9' : 'M-6-6L2-9';
+    if (tipo === 'punho') { /* fechada: quatro nós dos dedos em cima, vincos entre eles e o polegar por cima */
+      const f = 'M-6.500 2C-9.500-1.500-10.200-6-9.900-12a2.500 3.300 0 0 1 4.900-1 2.500 3.300 0 0 1 4.900-.4 2.500 3.300 0 0 1 4.900.5 2.400 3.200 0 0 1 4.700 1.200C10-6 9.500-1.500 6.500 2 3 4-3 4-6.500 2z', d = 'M-7.500-1.200C-5-4.300-1.500-5.300 3-4.900';
+      return `<g transform="scale(${lado} 1)" stroke-linecap="round">${P(f, c, 6.6)}${F(f, c)}${F('M7.500-13.600c2 1 2 2 2 3.600C9.700-5 9.300-1.300 6.500 2 4.600 3 2.500 3.500.5 3.500 6-1 7.500-7 7.500-13.600z', escura(c), .55)}${L('M-5-12.500l.2 4.500M-.1-12.900v4.400M4.800-12.400l-.2 4.400', T, 1.900)}${L(d, T, 8.600)}${L(d, c, 4.800)}${unha ? E(2.900, -4.900, 1.700, 1.400, cu) : ''}</g>`;
+    }
+    const pontas = unha ? { aberta: [[-8, -20], [-2, -24], [5, -22], [11, -15]], paz: [[-8, -25], [7, -25]], aponta: [[-6, -25.5]], punho: [] }[tipo].map(([x, y]) => O(x, y + .3, 2.1, cu)).join('') : '';
+    const dedo = { aberta: 'M-5-11L-8-20M-1-13L-2-24M4-12L5-22M7-8L11-15', paz: 'M-3-12L-8-25M3-12L7-25', aponta: 'M-5.200-10L-6-25.500', punho: '' }[tipo], pol = tipo === 'aberta' ? 'M-6-4L-14-9' : 'M-6.600-3.600C-4-3-1-2.200 3.600-2.200';
     const palma = 'M-7 1c-3-6-3-11 0-14 4-3 10-3 14 0 3 4 3 9 0 14-4 3-10 3-14 0z', t = (k, co) => (dedo ? L(dedo, co, 5.4 + k) : '');
-    return `<g transform="scale(${lado} 1)" stroke-linecap="round">${tipo === 'aberta' ? L(pol, T, 12) : ''}${t(6.6, T)}${P(palma, c, 6.6)}${t(0, c)}${tipo === 'aberta' ? L(pol, c, 5.4) : ''}${F(palma, c)}${F('M2-13c5 1 7 9 4 14-3 2-6 2-8 1 6-3 6-10 4-15z', escura(c), .55)}${tipo === 'aberta' ? '' : L(pol, T, 9.5) + L(pol, c, 4.6)}${pontas}</g>`;
+    return `<g transform="scale(${lado} 1)" stroke-linecap="round">${tipo === 'aberta' ? L(pol, T, 12) : ''}${t(6.6, T)}${P(palma, c, 6.6)}${t(0, c)}${tipo === 'aberta' ? L(pol, c, 5.4) : ''}${F(palma, c)}${F('M2-13c5 1 7 9 4 14-3 2-6 2-8 1 6-3 6-10 4-15z', escura(c), .55)}${tipo === 'aberta' ? '' : (tipo === 'paz' ? ['M1.500-8.600v3.600', 'M6.200-8v3.200'] : ['M-.6-9v4', 'M3.300-8.800v3.800', 'M7-7.600v3']).map(q => L(q, T, 7.200) + L(q, c, 3.900)).join('') + L(pol, T, 8.200) + L(pol, c, 4.600)}${pontas}</g>`;
   }
 
   /* --- Cabelos: [nome, atrás do corpo, frente, mechas por cima do ombro] ---- */
@@ -893,20 +898,41 @@ globalThis.NOVELA = {
     borboleta: F('M-.8-1C-4-8-10-7-9-1c.5 3 4 4 7 3-4 1-4 6-1 6 2 0 2.500-3 2.200-6zM.8-1C4-8 10-7 9-1c-.5 3-4 4-7 3 4 1 4 6 1 6-2 0-2.500-3-2.200-6z', '#17306E') + L('M0-3v9M0-3l-2-4M0-3l2-4', '#17306E', 1.3),
     abelha: E(0, 1, 2.800, 4.600, '#17306E') + L('M-2.500 0h5M-2.500 3h5', '#E9B98F', 1) + E(-4.500, -2, 3.200, 1.800, 'none') + L('M-1-1c-3-5-8-4-7-1s5 2 7 1M1-1c3-5 8-4 7-1s-5 2-7 1', '#17306E', 1.4),
   };
+  const CORUJA = L('M-6.600-4.500C-8.600 5-5.500 9.600 0 9.600S8.600 5 6.600-4.500M-6.600-4.500L-7.600-10C-4.500-7.400 4.500-7.400 7.600-10L6.600-4.500', '#17306E', 1.7) +
+    [-3.2, 3.2].map(x => O(x, -3.2, 3, 'none') + `<circle cx="${x}" cy="-3.2" r="3" fill="none" stroke="#17306E" stroke-width="1.300"/>` + O(x * .9, -3.1, 1.500, '#17306E')).join('') + F('M-1.300-1.300h2.600L0 1.900z', '#17306E') +
+    L('M-7 0C-4.400 1.600-3.800 5-5 8M7 0C4.400 1.600 3.800 5 5 8M-2.400 3.800l1.200 1.200L0 3.800l1.200 1.200 1.200-1.200M-1.200 6.400L0 7.500l1.200-1.100', '#17306E', 1.2);
+  /* leão de frente: a juba é uma mancha cheia de pontas; rosto, orelhas e fios são furos nela, então a pele de qualquer tom aparece por baixo */
+  const JUBA = (() => {
+    const N = 15, f = v => v.toFixed(2), p = (g, r) => { const a = g * Math.PI / 180; return f(Math.sin(a) * r) + ' ' + f(-Math.cos(a) * r * 1.040); }, passo = 360 / N; let s = `M${p(-passo / 2, 9.8)}`, fios = '';
+    for (let i = 0; i < N; i++) { const g = i * passo, l = g < 180 ? 1 : -1, r = 12.400 + (Math.abs(180 - g) < 40 ? 1 : 0); s += `Q${p(g - passo * .1, r - .5)} ${p(g + (i ? l * 5 : 0), r)}Q${p(g + passo * .3, r - 1)} ${p(g + passo / 2, 9.8)}`; }
+    for (let i = 0; i < N; i++) { const g = (i + .5) * passo; if (Math.abs(g) < 60 && Math.abs(g) > 30 || g > 300 && g < 330) continue; fios += `M${p(g, 7.9)}Q${p(g - 4.500, 9)} ${p(g, 10.200)}Q${p(g + 4.500, 9)} ${p(g, 7.9)}z`; }
+    return s + 'z' + fios;
+  })();
+  const LEAO = `<path fill-rule="evenodd" fill="#17306E" d="${JUBA}M-5.200-5C-3.200-7 3.200-7 5.200-5 6.800-2 5.800 1.600 4.200 4 3.600 7.800-3.600 7.800-4.200 4-5.800 1.600-6.800-2-5.200-5zM-7.900-6.900a1.900 1.900 0 1 0 3.200-1.900 1.900 1.900 0 0 0-3.200 1.900zM7.900-6.900a1.900 1.900 0 1 1-3.200-1.900 1.900 1.900 0 0 1 3.200 1.900z"/>` +
+    F('M-5-2.700C-3.700-3.300-2.100-2.700-1.500-1.200-2.900-.7-4.400-1.200-5-2.700zM5-2.700C3.700-3.300 2.100-2.700 1.500-1.200 2.900-.7 4.400-1.200 5-2.700zM-2.300 1.200C-1.300.6 1.300.6 2.300 1.200 2 2.500.9 3.200 0 3.500-.9 3.200-2 2.500-2.300 1.200zM-1.700 5.500C-.6 6 .6 6 1.700 5.500 1.300 7 .7 7.900 0 8.600-.7 7.900-1.300 7-1.700 5.500z', '#17306E') +
+    L('M-1.500-1.200L-1.800 1M1.500-1.200L1.800 1M0 3.400v.9M0 4.300C-.8 5.100-2.100 5-2.700 4.200M0 4.300C.8 5.100 2.100 5 2.700 4.200M0-6v1.700M-1.700-5.600l.5 1.400M1.700-5.600l-.5 1.400', '#17306E', .85);
+  const az = (d, w = 1.200) => L(d, '#17306E', w), sf = [-3.400, -1.100, 1.100, 3.400];
+  const FLOCO = [0, 60, 120, 180, 240, 300].map(g => `<g transform="rotate(${g})">${az('M0 0V-9.500', 1.7)}${az('M-2.700-8.600L0-6.200 2.700-8.600M-2.100-5.500L0-3.700 2.100-5.500', 1.300)}</g>`).join('');
+  /* [nome, lugar no corpo, desenho, lugar por extenso] */
   const TATUAGENS = [
-    ['Onda', 'be', tt('M-7 0c4 0 4-5 7-5s3 5 7 5M-7 5c4 0 4-4 7-4s3 4 7 4')],
-    ['Livro aberto', 'bd', tt('M0-4c-3-3-6-3-8-2v9c3-1 6-1 8 2 2-3 5-3 8-2v-9c-2-1-5-1-8 2zM0-4v9')],
-    ['Sanfona', 'pe', tt('M-7-5v10M7-5v10M-7-5l3 2 2-2 2 2 2-2 2 2 3-2M-7 5l3-2 2 2 2-2 2 2 2-2 3 2')],
-    ['Floco de neve', 'pd', tt('M0-7V7M-6-3.500L6 3.500M-6 3.500L6-3.500')],
-    ['Sorvete', 'pe2', tt('M-4-1a4 5 0 1 1 8 0zM-4-1L0 8 4-1')],
-    ['Patinha da Mary', 'bd2', `<g fill="#17306E"><ellipse cy="3" rx="4.500" ry="3.600"/><circle cx="-5" cy="-2" r="1.900"/><circle cx="-1.800" cy="-4.800" r="1.900"/><circle cx="1.800" cy="-4.800" r="1.900"/><circle cx="5" cy="-2" r="1.900"/></g>`],
+    ['Onda', 'be', az('M-9 4.500C-6 4.500-5.500-4.500-.5-4.500 3-4.500 4-1.500 2.500 0 1.400 1-.4.4 0-1.200M-1.500 4.500C1 4.500 2 3 3.500 1.500 5.500-.5 9-.5 9 2.500', 1.9) + az('M-9 7.500c3 0 3-1.500 6-1.500s3 1.500 6 1.500 3-1.500 6-1.500', 1.500) + F('M-5.500-4.500a1 1 0 1 0 .1 0zM4.500-5.500a1.100 1.100 0 1 0 .1 0z', '#17306E'), 'no pulso'],
+    ['Livro aberto', 'pe2', az('M0-4.500c-3-3-6.500-3-9-2V5c3-1 6.500-1 9 2 2.500-3 6-3 9-2V-6.500c-2.500-1-6-1-9 2zM0-4.500V7', 1.8) + az('M-6.800-3.400c1.600-.3 3 0 4.600 1M-6.800-.4c1.600-.3 3 0 4.600 1M-6.800 2.500c1.600-.3 3 0 4.600 1M6.800-.4c-1.600-.3-3 0-4.600 1M6.800 2.500c-1.600-.3-3 0-4.600 1', 1) + F('M4-7.400h2.600v5L5.300-3.600 4-2.400z', '#17306E'), 'no joelho'],
+    ['Sanfona', 'pd', `<path fill-rule="evenodd" fill="#17306E" d="M-10-6.500q0-1 1-1h2.800v15H-9q-1 0-1-1zM-8.700-5.300v1.800h1.300v-1.800zM-8.700-2.400v1.800h1.300v-1.800zM-8.700.6v1.800h1.300V.6zM-8.700 3.500v1.800h1.300V3.500zM10-6.500q0-1-1-1H6.200v15H9q1 0 1-1zM8.100-4.900a.9.9 0 1 0 .1 0zM8.100-.9a.9.9 0 1 0 .1 0zM8.100 3.100a.9.9 0 1 0 .1 0z"/>` + az('M-6-5.500l1.500-1.600 1.500 1.600L-1.500-7.100 0-5.500l1.500-1.600L3-5.500l1.500-1.600L6-5.500M-6 5.500l1.500 1.600L-3 5.500l1.500 1.600L0 5.500l1.500 1.600L3 5.500l1.500 1.600L6 5.500', 1.400) + az('M-3-5v10M0-5v10M3-5v10', 1.300), 'no joelho'],
+    ['Floco de neve', 'pesc', FLOCO, 'no pescoço'],
+    ['Coruja', 'bd', `<g transform="scale(.86)">${CORUJA}</g>`, 'no pulso'],
+    ['Patinha da Mary', 'be2', F('M0 .2C2.600.2 6 3.200 5.300 6.200 4.700 8.600 1.800 7.300 0 7.300S-4.700 8.600-5.300 6.200C-6 3.200-2.600.2 0 .2zM-7-3.200C-5.300-3.700-3.800-1.700-4.200.1-4.600 1.700-6.700 1.900-7.700.4-8.500-.9-8.300-2.800-7-3.200zM7-3.200C5.300-3.700 3.800-1.700 4.200.1 4.600 1.700 6.700 1.900 7.700.4 8.500-.9 8.300-2.800 7-3.200zM-2.700-7.700C-1-8-.3-5.900-.6-4.100-.9-2.300-3-2-3.900-3.600-4.700-5.100-4.300-7.400-2.700-7.700zM2.700-7.700C1-8 .3-5.900.6-4.100.9-2.300 3-2 3.900-3.600 4.700-5.100 4.300-7.400 2.700-7.700z', '#17306E'), 'no cotovelo'],
+    ['Leão', 'pe', `<g transform="scale(.85)">${LEAO}</g>`, 'na canela'], /* fora dos capítulos: vem com os dez selos (telas.js) */
   ];
+
+  /* o que cada roupa cobre, medido em pixels; a Coleção avisa para ela não procurar à toa */
+  const COBRE = { 1: [1, 6], 4: [0, 1, 2, 3, 4, 5, 6], 5: [0, 4, 5], 6: [1, 2] };
+  const lugarTat = (i, v) => (COBRE[v.roupa] || []).includes(i) ? 'sob a roupa' : i === 3 && v.acessorio === 4 ? 'sob o cachecol' : TATUAGENS[i][3];
 
   /* --- Lariça ------------------------------------------------------------ */
   /* braços e pernas: [ombro, cotovelo, pulso], mão, giro da mão. tronco/cabeca: inclinação */
   const POSES = {
-    parada: { be: [[83, 163], [52, 184], [80, 208]], me: ['punho', 130], bd: [[137, 163], [164, 182], [172, 146]], md: ['paz', 8], pe: [[95, 226], [92, 268], [91, 308]], pd: [[125, 226], [134, 264], [130, 308]], tronco: 0, cabeca: -4 },
-    danca: { be: [[83, 163], [50, 154], [42, 114]], me: ['aberta', -14], bd: [[137, 163], [172, 172], [190, 138]], md: ['aberta', 24], pe: [[95, 226], [88, 268], [97, 308]], pd: [[125, 226], [160, 250], [150, 290]], gd: 34, tronco: 5, cabeca: -9 },
+    parada: { be: [[83, 163], [48, 184], [80, 209]], me: ['punho', 130], bd: [[137, 163], [185, 198], [199, 158]], md: ['paz', 8], pe: [[95, 226], [92, 268], [91, 308]], pd: [[125, 226], [134, 264], [130, 308]], tronco: 0, cabeca: -4 },
+    danca: { be: [[83, 163], [36, 162], [30, 117]], me: ['aberta', -14], bd: [[137, 163], [184, 181], [190, 138]], md: ['aberta', 24], pe: [[95, 226], [88, 268], [97, 308]], pd: [[125, 226], [160, 250], [150, 290]], gd: 34, tronco: 5, cabeca: -9 },
     abraco: { be: [[83, 163], [52, 174], [28, 146]], me: ['aberta', -38], bd: [[137, 163], [168, 174], [192, 146]], md: ['aberta', 38], pe: [[95, 226], [90, 268], [86, 308]], pd: [[125, 226], [130, 268], [134, 308]], tronco: 0, cabeca: 4 },
     fala: { be: [[83, 163], [52, 184], [80, 208]], me: ['punho', 130], bd: [[137, 163], [160, 196], [186, 172]], md: ['aberta', 48], pe: [[95, 226], [92, 268], [91, 308]], pd: [[125, 226], [130, 266], [129, 308]], tronco: 0, cabeca: 3 },
     pensa: { be: [[83, 163], [66, 200], [112, 206]], me: ['punho', 80], bd: [[137, 163], [156, 202], [134, 152]], md: ['aponta', -18], pe: [[95, 226], [92, 268], [91, 308]], pd: [[125, 226], [130, 266], [129, 308]], tronco: 0, cabeca: 6 },
@@ -915,18 +941,21 @@ globalThis.NOVELA = {
   const VB = '0 0 220 334';
   function larica(v = {}, pose = 'parada', humor = 'feliz', w, h) {
     const pp = PELES[v.pele ?? 2], [pele] = pp, [, atras, frente, meio = ''] = CABELOS[v.cabelo || 0], r = ROUPAS[v.roupa || 0][1], ac = v.acessorio || 0, q = POSES[pose] || POSES.parada;
-    const pt = (m, k) => { const [a, b, c] = m, s = k < .5 ? [a, b, k * 2] : [b, c, k * 2 - 1]; return [s[0][0] + (s[1][0] - s[0][0]) * s[2], s[0][1] + (s[1][1] - s[0][1]) * s[2]]; };
-    const ONDE = { be: [q.be, .84], bd: [q.bd, .85], bd2: [q.bd, .4], pe: [q.pe, .76], pd: [q.pd, .44], pe2: [q.pe, .54] };
-    const dela = { b1: [q.be, .62, 'abelha'], b2: [q.bd, .64, 'borboleta'], p: [q.pd, .66, 'arvore'] }, suas = k => { const [m, o, a] = dela[k], [x, y] = pt(m, o); return `<g transform="translate(${x} ${y})">${TAT_DELA[a]}</g>`; };
-    const tat = l => (v.tattoos || []).filter(i => TATUAGENS[i] && l.includes(TATUAGENS[i][1])).map(i => { const [x, y] = pt(...ONDE[TATUAGENS[i][1]]); return `<g transform="translate(${x} ${y})">${TATUAGENS[i][2]}</g>`; }).join('');
+    /* ponto no meio do membro, seguindo a mesma curva de membro() */
+    const pt = (m, k) => { const [a, b, c] = m; if (k > .25 && k < .75) { const t = k * 2 - .5, u = 1 - t; return [0, 1].map(i => u * u * (a[i] + b[i]) / 2 + 2 * u * t * b[i] + t * t * (b[i] + c[i]) / 2); } const s = k < .5 ? [a, b, k * 2] : [b, c, k * 2 - 1]; return [s[0][0] + (s[1][0] - s[0][0]) * s[2], s[0][1] + (s[1][1] - s[0][1]) * s[2]]; };
+    /* [membro, quanto do caminho, tamanho, se acompanha o braço] */
+    const ONDE = { be: [q.be, .86, .6, 1], be2: [q.be, .465, .64], bd: [q.bd, .855, .7, 1], pe: [q.pe, .68, .82], pd: [q.pd, .42, .8], pe2: [q.pe, .41, .8], pesc: [[[110, 146], [110, 146], [110, 146]], 0, .5] };
+    const giro = m => { const g = Math.atan2(m[2][1] - m[1][1], m[2][0] - m[1][0]) * 180 / Math.PI + 90; return g > 90 ? g - 180 : g; };
+    const dela = { b1: [q.be, .665, 'abelha', .7], b2: [q.bd, .635, 'borboleta', .74], p: [q.pd, .67, 'arvore', .9] }, suas = k => { const [m, o, a, e] = dela[k], [x, y] = pt(m, o); return `<g transform="translate(${x} ${y}) scale(${e})">${TAT_DELA[a]}</g>`; };
+    const tat = l => (v.tattoos || []).filter(i => TATUAGENS[i] && l.includes(TATUAGENS[i][1])).map(i => { const o = ONDE[TATUAGENS[i][1]], [x, y] = pt(...o); return `<g transform="translate(${x} ${y})${o[3] ? ` rotate(${giro(o[0])})` : ''}${o[2] ? ` scale(${o[2]})` : ''}">${TATUAGENS[i][2]}</g>`; }).join('');
     const manga = r.manga, longa = manga && manga[1];
-    const braco = (m, [tipo, giro], lado, tts) => (longa ? membro(m, [17, 15, 13], manga[0]) + (manga[3] ? [.25, .48, .7, .9].map(k => { const [x, y] = pt(m, k), [x2, y2] = pt(m, k + .06), n = Math.hypot(x2 - x, y2 - y) || 1, u = -(y2 - y) / n * 6.2, w2 = (x2 - x) / n * 6.2; return `<g stroke-linecap="butt">${L(`M${x + u} ${y + w2}L${x - u} ${y - w2}`, manga[3], 6)}${L(`M${x + u} ${y + w2}L${x - u} ${y - w2}`, '#F3E9EE', 1.6)}</g>`; }).join('') : '') + G(m[2][0], m[2][1], mao(tipo, pele, lado, 1), giro) : membro(m, [13.5, 11.5, 9.5], pele) + suas(tts.length > 1 ? 'b2' : 'b1') + tat(tts) + G(m[2][0], m[2][1], mao(tipo, pele, lado, 1), giro) + (manga ? (() => { const z = pt(m, .27); return membro([m[0], [(m[0][0] + z[0]) / 2, (m[0][1] + z[1]) / 2], z], [17, 17, 18], manga[0]) + (manga[2] ? L(`M${z[0] - 5} ${z[1] - 6}l8 11`, manga[2], 3.4) : ''); })() : ''));
-    const perna = (m, tts, giro, l) => membro(m, r.perna ? [24, 20, 16] : [24, 18, 12.5], r.perna || pele) + (r.perna ? '' : (tts[0] === 'pd' ? suas('p') : '') + tat(tts)) + G(m[2][0], m[2][1] + 6, `<g transform="scale(${l} 1)">${r.pe(pele)}</g>`, giro || 0);
+    const braco = (m, [tipo, giro], lado, tts) => (longa ? membro(m, [17, 15, 13], manga[0]) + (manga[3] ? [.25, .48, .7, .9].map(k => { const [x, y] = pt(m, k), [x2, y2] = pt(m, k + .06), n = Math.hypot(x2 - x, y2 - y) || 1, u = -(y2 - y) / n * 6.2, w2 = (x2 - x) / n * 6.2; return `<g stroke-linecap="butt">${L(`M${x + u} ${y + w2}L${x - u} ${y - w2}`, manga[3], 6)}${L(`M${x + u} ${y + w2}L${x - u} ${y - w2}`, '#F3E9EE', 1.6)}</g>`; }).join('') : '') + G(m[2][0], m[2][1], mao(tipo, pele, lado, 1), giro) : membro(m, [13.5, 13.8, 12], pele) + suas(tts[0] === 'bd' ? 'b2' : 'b1') + tat(tts) + G(m[2][0], m[2][1], mao(tipo, pele, lado, 1), giro) + (manga ? (() => { const z = pt(m, .19); return membro([m[0], [(m[0][0] + z[0]) / 2, (m[0][1] + z[1]) / 2], z], [17, 17, 18], manga[0]) + (manga[2] ? L(`M${z[0] - 5} ${z[1] - 6}l8 11`, manga[2], 3.4) : ''); })() : ''));
+    const perna = (m, tts, giro, l) => membro(m, r.perna ? [24, 20, 16] : [24, 18, 14], r.perna || pele) + (r.perna ? '' : (tts[0] === 'pd' ? suas('p') : '') + tat(tts)) + G(m[2][0], m[2][1] + 6, `<g transform="scale(${l} 1)">${r.pe(pele)}</g>`, giro || 0);
     return svg(VB, `<g class="corpo"><g transform="rotate(${q.tronco} 110 220)"><g class="cabelo-atras"><g transform="translate(110 97) rotate(${q.cabeca} 0 41) scale(.89)">${atras}</g></g></g>` +
       `<g class="perna-d">${perna(q.pd, ['pd'], q.gd, 1)}</g><g class="perna-e">${perna(q.pe, ['pe', 'pe2'], 0, -1)}</g>` +
-      `<g transform="rotate(${q.tronco} 110 220)">` + S('M98 128h24v18c4 5 8 6 12 7-8 12-40 12-48 0 4-1 8-2 12-7z', pele, -3, 13) + S(TRONCO, pele) + `<g class="saia">${r.baixo}</g>` +
-      (pose === 'parada' || pose === 'fala' ? `<g class="braco-e">${braco(q.be, q.me, 1, ['be'])}</g>` + r.cima : r.cima + `<g class="braco-e">${braco(q.be, q.me, 1, ['be'])}</g>`) +
-      `<g class="braco-d">${braco(q.bd, q.md, -1, ['bd', 'bd2'])}</g>` +
+      `<g transform="rotate(${q.tronco} 110 220)">` + S('M98 128h24v18c4 5 8 6 12 7-8 12-40 12-48 0 4-1 8-2 12-7z', pele, -3, 13) + tat(['pesc']) + S(TRONCO, pele) + `<g class="saia">${r.baixo}</g>` +
+      (pose === 'parada' || pose === 'fala' ? `<g class="braco-e">${braco(q.be, q.me, 1, ['be', 'be2'])}</g>` + r.cima : r.cima + `<g class="braco-e">${braco(q.be, q.me, 1, ['be', 'be2'])}</g>`) +
+      `<g class="braco-d">${braco(q.bd, q.md, -1, ['bd'])}</g>` +
       `<g class="cabeca"><g transform="translate(110 97) rotate(${q.cabeca} 0 41) scale(.89)">${cara({ pele: pp, humor, sobr: ESC2, labio: '#A63E68', largo: 1, iris: '#6B3A1C', extra: PIERCING })}${meio}<g class="franja">${frente}</g>${ac ? ACESSORIOS[ac][1] : ''}</g></g>` +
       (pose === 'pensa' ? `<g class="braco-d">${G(q.bd[2][0], q.bd[2][1], mao('aponta', pele, -1, 1), -18)}</g>` : '') + `</g></g>`, w, h);
   }
@@ -1023,7 +1052,7 @@ globalThis.NOVELA = {
   const laricaBusto = (v, hu = 'feliz', w, pose = 'fala') => recorte(larica(v, pose, hu, w), '18 12 184 202');
   const roupaSo = v => recorte(larica(v), '40 134 140 200');
 
-  globalThis.GENTE = { larica, laricaRosto, laricaBusto, roupaSo, mary, maryRosto, amigo, PAGINA, TURMA, CABELOS, ROUPAS, ACESSORIOS, TATUAGENS, PELES, HUMOR, POSES };
+  globalThis.GENTE = { larica, laricaRosto, laricaBusto, roupaSo, mary, maryRosto, amigo, PAGINA, TURMA, CABELOS, ROUPAS, ACESSORIOS, TATUAGENS, lugarTat, PELES, HUMOR, POSES };
 })();
 </script>
 <script>
@@ -1761,6 +1790,8 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   const RAIO = Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, b = a + Math.PI / 16; return `${i ? 'L' : 'M'}${(32 + 30 * Math.cos(a)).toFixed(1)} ${(32 + 30 * Math.sin(a)).toFixed(1)}L${(32 + 25 * Math.cos(b)).toFixed(1)} ${(32 + 25 * Math.sin(b)).toFixed(1)}`; }).join('') + 'z';
   const seloArte = w => A.svg('0 0 64 64', `<path d="${RAIO}" fill="#FFC61A" stroke="#1B2A5B" stroke-width="3.500"/><circle cx="32" cy="32" r="19" fill="#FFF6E4" stroke="#1B2A5B" stroke-width="3"/><path d="M23 33l7 7 12-15" fill="none" stroke="#22B573" stroke-width="6.500"/>`, w);
   const quantos = cap => d().selos.slice(cap * 8, cap * 8 + 8).filter(x => x).length;
+  /* o Leão não é prêmio de fase: vem com dez selos no total. O selo só conta uma vez por fase, então ele só sai uma vez. */
+  const LEAO = 6, DEZ = 10, selosTodos = () => d().selos.filter(x => x).length, temTattoo = n => n < LEAO ? tem(n, 3) : selosTodos() >= DEZ;
   const errosLivres = cap => tem(cap, 7) && quantos(cap) >= 5;
 
   /* O prêmio de cada fase é fixo: 0..7 dentro do capítulo */
@@ -1814,7 +1845,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     const c = X.caps[cap], selo = (nome, k) => { const n = cap * 8 + k, ok = s.feitas[n], vez = n === at && !ok, abre = ok || n <= at; return `<button class="selo ${ok ? 'feita' : vez ? 'vez' : 'longe'}" ${abre ? `data-a="fase" data-n="${n}"` : 'data-a="longe"'}><i>${ok ? premio(cap, k).arte : k + 1}</i><span>${nome}</span>${ok ? `<b class="co">${s.selos[n] ? seloArte(30) : '<em></em>'}</b>` : ''}</button>`; }, qs = quantos(cap);
     tela(`<div class="fundo-papel" style="position:absolute;inset:0">${cab('Álbum')}<div class="rolagem" style="top:calc(62px + var(--at))">` +
       `<div class="capa ${qs === 8 ? 'ouro' : ''}">${CENAS.cena(cap, hora(cap)).replace('preserveAspectRatio="xMidYMid slice"', '')}<b>${cap + 1}. ${c.nome}</b></div><div class="selos">${c.fases.map(selo).join('')}</div>` +
-      `<div class="nota conta">${seloArte(38)}<span><b>Selos da Planilha: ${qs} de 8</b>${errosLivres(cap) ? 'Erros de gravação liberados!' : 'Vença sem Improvisa! e ela carimba. Cinco selos soltam os erros de gravação.'}</span></div>` +
+      `<div class="nota conta">${seloArte(38)}<span><b>Selos da Planilha: ${qs} de 8</b>${errosLivres(cap) ? 'Erros de gravação liberados!' : 'Vença sem Improvisa! e ela carimba. Cinco selos soltam os erros de gravação.'}${selosTodos() < DEZ ? ` Dez no álbum todo dão uma tatuagem (tem ${selosTodos()}).` : ''}</span></div>` +
       quadroFig(cap) +
       (tem(cap, 2) ? `<div class="dupla" style="margin-top:16px"><button class="btn menor sol" data-a="cruz" data-n="${cap}">${tem(cap, 7) ? 'Cruzada 1' : 'Palavras cruzadas'}</button>${tem(cap, 7) ? `<button class="btn menor sol" data-a="cruz" data-n="${cap + 6}">Cruzada 2</button>` : ''}</div>` : '') +
       (s.vistos['a' + cap] ? `<div class="dupla" style="margin-top:16px">${tem(cap, 7) ? `<button class="btn menor rosa" data-a="dump" data-n="${cap}">Dump</button>` : ''}<button class="btn menor papel" data-a="novela" data-n="${cap}">Novela</button></div>` : `<div class="nota">${c.abre}</div>`) +
@@ -1842,7 +1873,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     let g = '';
     const lista = { cabelo: [G.CABELOS, 6, n => busto({ pele: v.pele, cabelo: n })], roupa: [G.ROUPAS, 1, n => G.roupaSo({ pele: v.pele, roupa: n })], acessorio: [G.ACESSORIOS, 5, n => busto({ ...v, acessorio: n })] }[ab];
     if (lista) g = lista[0].map((o, n) => !n || tem(n - 1, lista[1]) ? bt(ab, n, o[0], lista[2](n), v[ab] === n) : trancada(n - 1, lista[1])).join('');
-    else if (ab === 'tattoos') g = G.TATUAGENS.map((o, n) => tem(n, 3) ? bt(ab, n, o[0], tattoo(n, 64), v.tattoos.includes(n)) : trancada(n, 3)).join('');
+    else if (ab === 'tattoos') g = G.TATUAGENS.map((o, n) => temTattoo(n) ? bt(ab, n, `${o[0]}<small>${G.lugarTat(n, v)}</small>`, tattoo(n, 64), v.tattoos.includes(n)) : n < LEAO ? trancada(n, 3) : `<div class="peca nao"><span class="q">?</span>Dez selos (tem ${selosTodos()})</div>`).join('');
     else if (ab === 'pele') g = G.PELES.map((o, n) => bt('pele', n, 'Tom ' + (n + 1), A.svg('0 0 64 64', `<circle cx="32" cy="32" r="26" fill="${o[0]}" stroke="#1B2A5B" stroke-width="4"/>`), v.pele === n)).join('');
     else if (ab === 'comidas') g = X.comidas.map((o, n) => tem(n >> 1, n % 2 ? 4 : 0) ? `<div class="peca lan ${s.lanches[n] ? '' : 'zerado'}"><b class="qt">×${s.lanches[n]}</b>${comida(n, 60)}<span>${o[0]}<small>+1 ${X.ajuda[X.lanche[n]]}</small></span></div>` : trancada(n >> 1, n % 2 ? 4 : 0)).join('');
     else if (ab === 'livros') g = X.livros.map((o, n) => tem(n, 7) ? `<button class="peca larga ${s.livro === n ? 'on' : ''}" data-a="bolsa" data-n="${n}">${livro(n, 60)}<span>${o[0]}<small>${o[1]}</small><small class="pod">${s.livro === n ? 'Na bolsa: ' : ''}${X.poder[n]}</small></span></button>` : `<div class="peca larga nao"><span>${X.caps[n].curto}, fase 8</span></div>`).join('');
@@ -1864,7 +1895,10 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   function vitoria(cap, k, inedita, rede, selo, lanche) {
     const v = d().visual, p = !rede && premio(cap, k);
     cartao(cenaFundo(cap, k) + (selo ? `<div class="carimbo">${seloArte(84)}<span>Sem improvisar</span></div>` : '') + `<div class="titulao topo-t">${X.vitoria[(cap * 8 + k + (rede ? d().redes : 0)) % X.vitoria.length]}</div><div class="danca"><div class="l">${G.larica(v, 'danca', 'rindo')}</div><div class="m">${G.mary('danca')}</div></div>` +
-      (p ? `<div class="papel premio"><span class="fita">${inedita ? 'Ganhou!' : 'Já é sua'}</span><div class="ic"><div class="cor">${A.coracao(104)}</div><div class="obj2">${p.arte}</div></div><div style="flex:1"><small>${p.tipo}</small><b>${p.nome}</b></div>${p.usar ? `<button class="btn menor sol" style="width:92px;padding:3px 4px 0" data-a="usar" data-g="${p.usar[0]}" data-n="${p.usar[1]}">${usando(p.usar) ? 'Usando' : 'Usar'}</button>` : ''}</div>` : '') +
+      /* fase repetida não mostra o prêmio de novo: ele já foi entregue na primeira vitória */
+      (p && !inedita ? `<div class="papel repetida"><b>Fase repetida</b>${d().selos[cap * 8 + k] ? 'O prêmio daqui já está na Coleção.' : 'O prêmio já é seu. Falta o selo: vença sem Improvisa!'}</div>` : '') +
+      (p && inedita ? `<div class="papel premio"><span class="fita">Ganhou!</span><div class="ic"><div class="cor">${A.coracao(104)}</div><div class="obj2">${p.arte}</div></div><div style="flex:1"><small>${p.tipo}</small><b>${p.nome}</b></div>${p.usar ? `<button class="btn menor sol" style="width:92px;padding:3px 4px 0" data-a="usar" data-g="${p.usar[0]}" data-n="${p.usar[1]}">${usando(p.usar) ? 'Usando' : 'Usar'}</button>` : ''}</div>` : '') +
+      (selo && selosTodos() === DEZ ? `<div class="papel ganhou-l tat">${tattoo(LEAO, 50)}<span><small>Dez selos! Tatuagem nova</small>${G.TATUAGENS[LEAO][0]}</span><button class="btn menor sol" style="width:84px;padding:3px 4px 0" data-a="usar" data-g="tattoos" data-n="${LEAO}">Usar</button></div>` : '') +
       (lanche ? `<div class="papel ganhou-l">${comida(lanche.n, 44)}<span><small>${lanche.pq}</small>+1 ${X.comidas[lanche.n][0]}</span></div>` : '') +
       `<button class="btn" data-a="proxima">${rede ? 'Só mais uma' : 'Próxima'}</button>${rede ? '<button class="btn menor papel" style="margin-top:16px" data-a="inicio">Sair</button>' : ''}`);
   }
@@ -2012,10 +2046,12 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     if (!volta) { const r = !rede && !S.d.feitas[n] && X.regra[id]; if (r) fala(r, id === '1-1' ? 0 : 4200); else if (mais) fala('Mary trouxe um improviso a mais!', 2800); else if (!rede && S.d.bonus === n) fala('A cruzada rendeu um improviso a mais!', 2800); else if (!rede && S.d.feitas[n] && !S.d.selos[n]) fala('Valendo o selo: sem improvisar!', 2600); else if (S.d.livro >= 0 && !r) fala('Na bolsa: ' + X.poder[S.d.livro], 2200); if (tutor) setTimeout(mao, 700); }
     guardar();
   }
+  /* a lancheira guarda até 9 de cada. Se a comidinha sorteada não cabe, vem outra já conhecida, para o "+1" da tela ser sempre verdade */
+  const cabeLanche = i => { const l = S.d.lanches, ok = l.map((q, k) => q < 9 && S.d.feitas[(k >> 1) * 8 + (k % 2 ? 4 : 0)] ? k : -1).filter(k => k >= 0); return l[i] < 9 ? i : ok.length ? ok[Math.random() * ok.length | 0] : -1; };
   /* a vitória vale na última peça, não na tela de festa: fechar o navegador no meio da comemoração não perde nada */
   function registrar() { S.d.meio = null; if (aj.valeu) return; aj.valeu = 1; /* roda na última peça e de novo na festa: só a primeira conta */ if (!rede) { delete S.d.quedas[n]; if (S.d.bonus === n) S.d.bonus = -1; if (!aj.usou && !S.d.selos[n]) { S.d.selos[n] = 1; seloNovo = true; } } quedaRede = 0; if (!rede && !S.d.feitas[n]) { S.d.feitas[n] = 1; inedita = true; const k = n % 8, c = n >> 3; if (k === 0 || k === 4) S.d.lanches[c * 2 + (k ? 1 : 0)]++; }
     /* lanche a mais: vencer no figurino do Diretor (3 por capítulo) ou vencer no Modo sem fim */
-    const cp = n >> 3, dar = (i, pq) => { S.d.lanches[i] = Math.min(9, S.d.lanches[i] + 1); lancheNovo = { n: i, pq }; }; if (rede) dar(Math.random() * (Math.min(6, (S.d.atual >> 3)) * 2) | 0, 'Modo sem fim'); else if (S.d.fig[cp] < 3 && T.noFigurino(cp)) { S.d.fig[cp]++; dar(cp * 2 + S.d.fig[cp] % 2, 'Figurino aprovado ' + S.d.fig[cp] + '/3'); }
+    const cp = n >> 3, dar = (i, pq) => { i = cabeLanche(i); if (i < 0) return; S.d.lanches[i]++; lancheNovo = { n: i, pq }; }; if (rede) dar(Math.random() * (Math.min(6, (S.d.atual >> 3)) * 2) | 0, 'Modo sem fim'); else if (S.d.fig[cp] < 3 && T.noFigurino(cp)) { S.d.fig[cp]++; dar(cp * 2 + S.d.fig[cp] % 2, 'Figurino aprovado ' + S.d.fig[cp] + '/3'); }
     while (S.d.atual < 48 && S.d.feitas[S.d.atual]) S.d.atual++; S.gravar(); }
   function guardar() {
     if (!TAB.ativo()) return; const f = TAB.fase(), e = TAB.estado(); if (M.acabou(f, e)) return registrar();
@@ -2057,7 +2093,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     CRUZADA.abrir(id, m, { guardar: q => { S.d.cruzMeio = { ...q, naFila: !!naFila }; S.gravar(); }, fim: c => {
       const nova = !S.d.cruz[c], alvo = c * 8 + 3; let g = ''; S.d.cruzMeio = null; S.d.cruz[c] = (S.d.cruz[c] || 0) + 1;
       if (c < 6 && !S.d.feitas[alvo]) { S.d.bonus = alvo; g = '+1 Improvisa! na próxima fase'; }
-      else if (nova) { const i = (c % 6) * 2 + (c < 6 ? 0 : 1); S.d.lanches[i]++; g = '+1 ' + X.comidas[i][0]; } S.gravar(); T.cruzFim(c, g); } });
+      else if (nova) { const i = cabeLanche((c % 6) * 2 + (c < 6 ? 0 : 1)); if (i >= 0) { S.d.lanches[i]++; g = '+1 ' + X.comidas[i][0]; } } S.gravar(); T.cruzFim(c, g); } });
   }
   /* sorteia entre as vencidas (menos a aula e os respiros, que são fáceis) e as extras dos capítulos já terminados */
   function sortearRede() {
