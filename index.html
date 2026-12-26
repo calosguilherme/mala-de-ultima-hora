@@ -143,7 +143,7 @@ canvas{position:absolute;inset:0;touch-action:none}
 .rolagem{position:absolute;left:0;right:0;bottom:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 14px calc(24px + var(--ab));-webkit-overflow-scrolling:touch}
 .fundo-papel{background:repeating-linear-gradient(0deg,rgba(30,155,255,.09) 0 2px,transparent 2px 26px),var(--papel)}
 .capa{height:122px;border:5px solid #fff;outline:3px solid var(--tinta);border-radius:6px;overflow:hidden;position:relative;margin:4px 6px 14px;transform:rotate(-1deg)}.capa svg{width:100%;height:auto;margin-top:-52%}.capa b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-weight:400;font-size:25px;color:#fff;text-shadow:3.0px 0.0px 0 var(--tinta),2.8px 1.1px 0 var(--tinta),2.1px 2.1px 0 var(--tinta),1.1px 2.8px 0 var(--tinta),0.0px 3.0px 0 var(--tinta),-1.1px 2.8px 0 var(--tinta),-2.1px 2.1px 0 var(--tinta),-2.8px 1.1px 0 var(--tinta),-3.0px 0.0px 0 var(--tinta),-2.8px -1.1px 0 var(--tinta),-2.1px -2.1px 0 var(--tinta),-1.1px -2.8px 0 var(--tinta),-0.0px -3.0px 0 var(--tinta),1.1px -2.8px 0 var(--tinta),2.1px -2.1px 0 var(--tinta),2.8px -1.1px 0 var(--tinta);line-height:1}
-.selos{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.selos{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
 .selo{display:flex;align-items:center;gap:7px;text-align:left;background:#fff;border:3px solid var(--tinta);border-radius:16px;min-height:66px;padding:5px 7px 5px 5px;font-size:15px;line-height:1.08;box-shadow:0 4px 0 rgba(27,42,91,.25);position:relative}
 .selo i{font-style:normal;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#E6EDF8;font-size:23px}.selo i svg{width:42px;height:42px}
 .selo.feita{background:#E9F7FF}.selo.vez{background:var(--azul);color:#fff}.selo.vez i{background:var(--papel);color:var(--tinta)}.selo.longe{background:rgba(255,255,255,.5);border-style:dashed;border-color:#8390B8;color:#5D6A96;box-shadow:none}
@@ -192,6 +192,17 @@ canvas{position:absolute;inset:0;touch-action:none}
 @keyframes pisca{50%{opacity:.2}}
 @keyframes nah{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .calmo *,.calmo *:after,.calmo *:before{animation:none!important;transition:none!important}
+
+/* missões */
+#objetivo[data-a]{position:relative;pointer-events:auto;cursor:pointer}#objetivo[data-a]:after{content:'';position:absolute;inset:-9px -14px -10px}
+.mis b{font-weight:400;color:var(--azul2)}#objetivo .mis svg{width:24px;height:24px}
+#fala small{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;line-height:1.1;color:#33406F;margin-top:3px}#fala small svg{flex:none}
+.missao small{display:block;font-size:14px;color:#4A5A92;margin-top:3px}.missao .btn{width:64px;flex:none;padding:3px 4px 0}.missao.feita{background:#FFF3C9}
+.mi-ic{position:relative;flex:none;width:76px;height:80px;display:grid;place-items:center}.mi-ic>svg:first-child{height:80px;width:auto;max-width:78px}.mi-ic>svg:last-child{position:absolute;left:-6px;top:-6px}
+.selo .mi-s{position:absolute;left:-8px;top:-9px;width:24px;height:24px}.selo .mi-s:not(.on) svg{filter:saturate(.15) brightness(1.15)}
+.premio.mi{flex-wrap:wrap;row-gap:0}.premio.mi p{flex:1 0 100%;margin:0;text-align:center;font-size:17px;line-height:1.1;color:#33406F}#fala,#fala small{text-wrap:balance}
+@media (max-width:345px){.selo{font-size:14px;gap:5px;padding-right:4px}.selo i{width:36px;height:36px}.selo i svg{width:35px;height:35px}}
+.premio.mi>div{min-width:0}
 </style>
 </head>
 <body>
@@ -272,7 +283,7 @@ canvas{position:absolute;inset:0;touch-action:none}
       fora: f.it.map(() => 0),
       gelo: f.it.map(p => p.gelo || 0),
       malas: f.malas.map(m => m.map(() => -1)),
-      abertas: [], prox: 0, seg: [], toques: 0, improv: 0
+      abertas: [], prox: 0, seg: [], toques: 0, improv: 0, mi: 0 /* missão estragada; desfazer devolve o 0 */
     };
     for (let s = 0; s < f.ab; s++) e.abertas.push(e.prox < f.malas.length ? e.prox++ : -1);
     return e;
@@ -280,7 +291,7 @@ canvas{position:absolute;inset:0;touch-action:none}
 
   const copia = e => ({
     fora: e.fora.slice(), gelo: e.gelo.slice(), malas: e.malas.map(m => m.slice()),
-    abertas: e.abertas.slice(), prox: e.prox, seg: e.seg.slice(), toques: e.toques, improv: e.improv
+    abertas: e.abertas.slice(), prox: e.prox, seg: e.seg.slice(), toques: e.toques, improv: e.improv, mi: e.mi || 0
   });
 
   /* A peça está destampada, sem contar o par amarrado? */
@@ -515,6 +526,34 @@ globalThis.FASES = ([[{"t":"pilha","it":[[1,0,0,1],[2,0,0,0],[3,0,0,1],[0,1,0,1]
 .map(c => c.map(f => (f.it = f.it.map(([x, y, z, c, e]) => ({ x, y, z, c, ...e })), f)));
 </script>
 <script>
+/* missoes.js: uma missão por capítulo, numa fase certa, valendo um cosmético que só sai ali.
+   É opcional e não tem prazo: perder a missão não perde a fase, e dá para tentar de novo quando quiser.
+   n = fase (0 a 47); premio = [grupo, número na lista de arte-gente.js];
+   sem = ajudas que não podem ser usadas; quebra(f, e) = como a fase está agora, a missão se perdeu?
+   Quem prova que as seis têm solução é ferramentas/missoes.mjs. */
+(function (raiz) {
+  'use strict';
+  const fechadas = e => e.prox - e.abertas.filter(b => b >= 0).length;
+  const falta = (f, e, tipo) => f.it.some((p, i) => p.tipo === tipo && !e.fora[i]);
+  /* letras na ordem: o que já saiu tem de ser sempre o começo da palavra */
+  const LIVRO = ['L', 'I', 'V', 'R', 'O'];
+  const LISTA = [
+    { n: 5, premio: ['acessorio', 7], limite: 6, quebra: (f, e, m) => fechadas(e) >= m.limite && falta(f, e, 'mary') },
+    { n: 10, premio: ['roupa', 7], quebra(f, e) { let buraco = false; for (const l of LIVRO) { const saiu = e.fora[f.it.findIndex(p => p.letra === l)]; if (saiu && buraco) return true; if (!saiu) buraco = true; } return false; } },
+    { n: 18, premio: ['cabelo', 7], sem: ['imp', 'des', 'faro'] },
+    { n: 25, premio: ['acessorio', 8], limite: 6, quebra: (f, e, m) => fechadas(e) >= m.limite && e.gelo.some((g, i) => g > 0 && !e.fora[i]) },
+    { n: 33, premio: ['roupa', 8], limite: 3, quebra: (f, e, m) => e.seg.length > m.limite },
+    { n: 47, premio: ['acessorio', 9], limite: 8, quebra: (f, e, m) => fechadas(e) >= m.limite && falta(f, e, 'foto') },
+  ];
+  /* o que aparece ao lado da estrela: quantas malas ainda pode fechar, quantas coisas estão no Segura aí ou o certo */
+  function placar(c, f, e) {
+    const m = LISTA[c]; if (c === 4) return e.seg.length + '/' + m.limite; if (!m.limite) return '';
+    const resta = c === 3 ? e.gelo.some((g, i) => g > 0 && !e.fora[i]) : falta(f, e, c ? 'foto' : 'mary'); return resta ? m.limite - fechadas(e) : '✓';
+  }
+  raiz.MISSOES = { placar, LISTA, fechadas, quebrou: (c, f, e) => { const m = LISTA[c]; return !!(m.quebra && m.quebra(f, e, m)); } };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
 /* conteudo.js: todos os textos. Regra: nada que precise de parágrafo para jogar. */
 globalThis.TXT = {
   titulo: ['Mala de', 'Última Hora'],
@@ -584,6 +623,9 @@ globalThis.TXT = {
   poder: ['+1 desfazer por partida', 'Mostra uma cor a mais na fila', 'Perdeu? Volta com +1 Improvisa!', 'Cada lanche vale por dois', '+2 faros da Mary por partida', '+1 em cada ajuda'],
   /* figurino que o Diretor pede em cada capítulo; vencer vestida assim rende lanche (3 por capítulo) */
   figurino: [[['roupa', 1]], [['roupa', 2], ['cabelo', 1]], [['roupa', 3], ['cabelo', 2]], [['roupa', 4], ['cabelo', 3]], [['roupa', 5], ['acessorio', 2]], [['roupa', 6], ['acessorio', 3]]],
+  /* missões (regras em missoes.js): [o que fazer, o que se diz quando ela consegue] */
+  missoes: [['Ache a Mary antes de fechar 6 malas.', 'Mary jura que se deixou achar.'], ['Junte as letras na ordem: L, I, V, R, O.', 'Letra por letra, sem furar fila.'], ['Vença sem ajuda nenhuma, nem da Mary.', 'E sem pisar em nenhum pé.'],
+    ['Quebre todo o gelo antes de fechar 6 malas.', 'Quebrou o gelo. Literalmente.'], ['Nunca deixe mais de 3 coisas no Segura aí.', 'Mesa pra dez, bagunça pra três.'], ['Junte as 3 fotos antes de fechar 8 malas.', 'Todo mundo na foto, e a tempo.']],
   segredo: ['Substantivo, preposição ou prova do crime?', 'Feminino de pato. Ou não.', 'Cor clara. Ou crime com recheio.', 'Cinco letras, quatro vogais. Uma pista bem aberta.', 'Não é palavrão. É evidência.', 'Fim, com começo na frente.'],
   legendas: [['improvisei e deu certo', 'a planilha chorou', 'segurança do evento'], ['só uma olhadinha', 'onze sacolas depois', 'leitora voraz (comeu a orelha)'], ['dois pra lá', 'sanfona no talo', 'glitter até quarta'], ['cadê meu casaco', 'quentinho no pé', 'modelo de inverno'], ['a fome é coletiva', 'só mais um gole', 'suspeita nº 1'], ['todo mundo na areia', 'quem estava com saudade?', 'e a noite nem acabou']],
 };
@@ -859,6 +901,11 @@ globalThis.NOVELA = {
     ['Rabo alto, ponta rosa', G(24, -52, S('M0 0c14-24 50-24 60 6 8 26-8 38-2 60 3 10 10 14 14 20-20 10-42 0-44-22C26 42 36 24 0 12z', CB, -4, -3) + S('M28 58c2 24 26 38 44 28-4-6-11-10-14-20-2-7-2-12-1-18-8 8-18 11-29 10z', '#FF4F8B', -4, -3) + fio('M14 2c18-6 30 6 30 22 0 14-8 22-6 36M26-6c18 2 24 14 22 28') + brilho('M20-8c8-4 18-3 24 3'), 0, 1, 'rabo-cab') + S('M0-62C-38-62-54-36-50 0l7 18h86l7-18C54-36 38-62 0-62z', CB), S('M-6-63C-38-60-52-32-46 8c9-6 16-17 19-30C-12-14 20-22 28-42c4 14 13 24 18 50C52-30 38-66-6-63z', CB, -4, -3) + FRANJINHA + brilho('M-26-46c5-5 11-8 18-10') + G(27, -53, S('M-9-4c2-8 16-8 18 0 2 9-3 14-9 14S-11 5-9-4z', '#FFC61A', -2, -2, 3.4)) + L('M-46 8c-5 8 0 13-4 20', T, 8) + L('M-46 8c-5 8 0 13-4 20', CB, 3.4)],
     ['Onda do mar', S('M-2-72C-52-76-68-36-62 4c3 22-20 34-14 60 4 16-8 24-4 40 14 10 34 6 40-10h80c6 16 26 20 40 10 4-16-8-24-4-40 6-26-17-38-14-60C68-36 48-76-2-72z', CB, -6, -3) + S('M-80 88c-4 6-4 10 0 18 14 8 34 4 40-12l4-18c-10 12-28 18-44 12zM80 88c4 6 4 10 0 18-14 8-34 4-40-12l-4-18c10 12 28 18 44 12z', '#4FE0D0', -4, -3) + fio('M-66 24c-8 14-2 26-6 40M66 24c8 14 2 26 6 40'), S('M0-69C-40-70-54-32-46 12c10-6 16-14 18-26 2-10 2-18 6-25C-12-22 4-16 16-20c10-2 16-8 20-18 6 14 8 30 10 50C54-32 40-70 0-69z', CB, -4, -3) + fio('M-22-40c4-10 12-18 22-22M36-38c-4-10-12-18-24-22M-37-22c-1 10-2 17-3 23') + brilho('M-34-42c4-7 9-12 15-15M14-58c6 2 11 5 15 9'),
       S('M-48 16c-8 14 5 24-2 40-6 14-16 18-12 34 10 6 22 2 25-8 5-15-3-26 1-40 3-12-3-22-12-26zM48 16c8 14-5 24 2 40 6 14 16 18 12 34-10 6-22 2-25-8-5-15 3-26-1-40-3-12 3-22 12-26z', CB, -3, -2) + S('M-62 78c-1 4-1 8 0 12 10 6 22 2 25-8l1-8c-7 6-17 8-26 4zM62 78c1 4 1 8 0 12-10 6-22 2-25-8l-1-8c7 6 17 8 26 4z', '#4FE0D0', -2, -2) + fio('M-49 32c-3 12 5 22-1 36M49 32c3 12-5 22 1 36')],
+    /* daqui em diante, em cabelos, roupas e acessórios: prêmios de missão (missoes.js), que nenhuma fase dá */
+    ['Dois coquinhos de fita', S('M0-62C-38-62-54-36-50 0l7 18h86l7-18C54-36 38-62 0-62z', CB) + [-1, 1].map(l => G(l * 37, -55, `<g transform="scale(${l} 1)">` + L('M4 6c10 6 12 16 8 26M-2 8c6 10 4 20-2 28', T, 9) + L('M4 6c10 6 12 16 8 26', '#FFC61A', 4.4) + L('M-2 8c6 10 4 20-2 28', '#FF4F8B', 4.4) + '</g>')).join(''),
+      [-1, 1].map(l => G(l * 37, -58, `<g transform="scale(${l} 1)">` + S('M-19 3C-21-13-9-22 3-21 16-20 24-10 22 3 20 15 11 21 0 20-11 19-18 13-19 3z', CB, -4, -3) + fio('M-11-3c4-9 15-12 23-6M-11 7c6 6 15 7 23 1M2-13c7 3 10 9 8 16') + brilho('M-8-11c3-3 6-4 9-4') + '</g>')).join('') +
+      S('M0-64C-36-64-52-34-46 8c9-6 16-17 19-30C-16-26-6-34 0-46c6 12 16 20 27 24 3 13 10 24 19 30C52-34 36-64 0-64z', CB, -4, -3) + fio('M0-62v16M-22-52c-7 10-13 21-17 34M22-52c7 10 13 21 17 34') + FRANJINHA +
+      [-1, 1].map(l => G(l * 30, -42, P('M0 0C-6-9-15-10-16-3s8 9 16 3C6-9 15-10 16-3S8 6 0 0z', l < 0 ? '#FF4F8B' : '#FFC61A', 3.2) + O(0, 0, 4, l < 0 ? '#FFC61A' : '#FF4F8B', 2.6), l * 24)).join('') + L('M-46 6c-5 8 1 14-4 22M46 6c4 7-1 12 3 20', T, 8) + L('M-46 6c-5 8 1 14-4 22M46 6c4 7-1 12 3 20', CB, 3.4)],
   ];
 
   /* --- Corpo e roupas. Eixo x=110; ombro 160, cintura 194, quadril 222 ------ */
@@ -884,6 +931,16 @@ globalThis.NOVELA = {
       return { baixo: S(SAIA, PRETO, -5, -4) + L('M96 206l-7 36M124 206l7 36', '#6A76B4', 2.8) + S('M82 197h56l1 9c-18 5-40 5-58 0z', '#22274C', 0, 0, 3) + [92, 101, 119, 128].map(x => O(x, 202, 1.800, '#CFD7EA')).join('') + O(110, 202, 4, '#CFD7EA', 2.2), cima: S(CROPE, '#3A3358', -5, -4, 4, '#241D3E') + S(AB, '#C62B45', -3, -2) + dentro(AB, XZ) + `<path d="${AB}" fill="none" stroke="${T}" stroke-width="4"/>` + S('M88 146l-8 5 14 19 9-8zM132 146l8 5-14 19-9-8z', '#C62B45', -2, -2, 3.4), manga: ['#C62B45', 1, '', '#23305F'], pe: () => CANO(PRETO) }; })()],
     ['Vestido do reencontro', (() => { const D = 'M82 194c18 6 38 6 56 0 5 24 18 44 24 66-34 10-70 10-104 0 6-22 19-42 24-66z', V = '#C08BE8';
       return { baixo: S(D, V, -6, -4) + dentro(D, S('M56 229c36 11 72 11 108 0v15c-36 11-72 11-108 0z', '#FFF4E2', 0, -2, 0, '#E6CFE8') + L('M60 233c5 7 11 7 15 2 5 7 11 7 16 2 5 7 12 7 17 1 6 6 13 6 18-1 5 5 11 5 16-2 5 4 10 4 15-2', '#C9A6DD', 2.2) + L('M96 204c-2 10-4 17-8 25M124 204c2 10 4 17 8 25M110 206v24', '#9460C4', 2.6) + [[78, 252], [92, 256], [106, 258], [120, 257], [134, 255], [147, 251]].map(([x, y]) => O(x, y, 2, '#FFF4E2')).join('')) + `<path d="${D}" fill="none" stroke="${T}" stroke-width="4"/>` + L('M59 259c5 4 10 5 15 2 5 5 11 5 17 1 6 5 13 5 19 0 6 5 13 5 19 0 6 4 12 4 17-1 5 3 10 2 15-2', '#FFF4E2', 3.4), cima: S(REGATA, V) + L('M92 166c12 6 24 6 36 0', '#FFF4E2', 4) + L('M110 172v20M106 176h8M106 183h8', '#FFF4E2', 2.4) + S('M82 192c18 6 38 6 56 0l1 7c-19 7-39 7-58 0z', '#FFF4E2', -1, -2, 3.2, '#E6CFE8') + L('M99 150c3 10 7 13 11 13s8-3 11-13', ESC2, 1.8) + S('M107 162h6l1.500 6-4.500 6-4.500-6z', '#8B4DE8', -1, -1, 2.200), manga: null, pe: p => SANDALIA('#FFC61A', p) }; })()],
+    ['Vestido de letrinhas', (() => { const D = 'M82 192c18 6 38 6 56 0 4 18 16 32 22 50-9 7-17 1-25 6-8 4-16 4-25 0-9 4-17 4-25 0-8-5-16 1-25-6 6-18 18-32 22-50z', V = '#FFC61A', AZL = '#1B4FA8';
+      /* letra em traço, para não depender de fonte dentro do desenho */
+      const letra = { A: 'M-5 6L0-7 5 6M-3 2h6', B: 'M-4-7v13h5c5 0 5-7 0-7h-5M-4-1h4c5 0 5-6 0-6h-4', C: 'M4-5C-2-9-6-4-5 0s6 8 10 4', cedilha: 'M4-5C-2-9-6-4-5 0s6 8 10 4M0 6l1 3-3 1', E: 'M4-7h-8V6h8M-4-1h6', til: 'M-5 1c3-5 5 3 10-2', virgula: 'M1-1c2 3 0 6-3 7', interroga: 'M-4-4c1-5 9-4 8 1C3 0 0 0 0 3M0 7v.1', Z: 'M-4-6h8L-4 6h8' };
+      const l = (k, x, y, r, c, e = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">${L(letra[k], c, 3)}</g>`;
+      return { baixo: S(D, V, -6, -4) + dentro(D, l('A', 88, 214, -12, AZL) + l('cedilha', 110, 211, 6, '#E8364F') + l('B', 131, 216, 14, AZL) + l('interroga', 76, 235, 10, '#E8364F') + l('E', 97, 234, -8, AZL) + l('Z', 121, 236, 10, '#E8364F') + l('C', 143, 236, -14, AZL)) + `<path d="${D}" fill="none" stroke="${T}" stroke-width="4"/>` + L('M64 241c7 4 14-1 21 3 9 5 16 4 25 0 9 4 16 5 25 0 7-4 14 1 21-3', '#fff', 3.2),
+        cima: S(CROPE, '#fff', -5, -4, 4, '#D3DDF0') + S('M87 170c14 5 32 5 46 0l6 24c-18 6-40 6-58 0z', V, -4, -3) + L('M90 172l-3-24M130 172l3-24', T, 11) + L('M90 172l-3-24M130 172l3-24', V, 4.8) + l('A', 110, 184, 0, AZL, .92) + l('til', 110, 172.5, 0, '#E8364F', .8) + S('M88 148c6 7 13 10 22 11-4 7-12 9-19 5-4-4-5-10-3-16zM132 148c-6 7-13 10-22 11 4 7 12 9 19 5 4-4 5-10 3-16z', '#fff', -1, -2, 3.4, '#D3DDF0') + O(110, 160, 2.6, '#E8364F', 2), manga: ['#fff', 0, V], pe: () => TENIS('#E8364F') }; })()],
+    ['Moletom de ramen', (() => { const M = 'M85 147c-13 3-18 11-17 21l4 30-3 26c26 9 56 9 82 0l-3-26 4-30c1-10-4-18-17-21-7 7-15 9-25 9s-18-2-25-9z', V = '#FF6B57', C = '#FFE1A0';
+      return { baixo: S('M80 214h60l7 32c-11 4-22 4-32 1l-5-15-5 15c-10 3-21 3-32-1z', '#3A4C8C') + L('M75 240c10 3 19 3 28 1M145 240c-10 3-19 3-28 1', '#8FA2D8', 2.4), cima: S(M, V, -6, -4) + S('M70 217c26 9 54 9 80 0l1 9c-27 9-55 9-82 0z', escura(V, .18), 0, -2, 3.4) +
+        L('M101 162v14M119 162v11', T, 5.4) + L('M101 162v14M119 162v11', '#fff', 2.4) + S('M83 145c-6 11 6 23 27 23s33-12 27-23c-2-5-8-6-12-3 0 9-7 13-15 13s-15-4-15-13c-4-3-10-2-12 3z', V, -2, -3, 3.8) +
+        S('M90 189h40c0 13-7 20-14 21h-12c-7-1-14-8-14-21z', '#fff', -2, -2, 3.4, '#CFD7EA') + L('M93 197c11 4 23 4 34 0', '#E8364F', 2.8) + S('M90 189c0-7 40-7 40 0s-40 7-40 0z', C, 0, 0, 3.2) + L('M96 188c4-3 6 3 10 0s6 3 10 0 5 2 8 0', '#E09A2B', 2) + O(117, 186.500, 3.600, '#fff', 1.800) + O(117, 186.500, 1.500, '#FFA21A') + L('M124 186l13-14M119 183l11-15', T, 4.4) + L('M124 186l13-14M119 183l11-15', '#C98B4C', 2) + L('M97 181c-3-3 2-5 0-8', '#fff', 2.600), manga: [V, 1], pe: () => TENIS('#8FD8FF') }; })()],
   ];
 
   const ACESSORIOS = [ /* em volta do rosto; 0,0 é o meio dos olhos */
@@ -894,6 +951,9 @@ globalThis.NOVELA = {
     ['Cachecol de respeito', S('M10 60l22-3 11 50c-8 5-16 6-24 4z', '#FF4F8B', -3, -2) + L('M18 82l19-4M21 96l19-4M40 108l2 8M31 111l1 8M22 112l0 8', '#fff', 4) + S('M-32 40C-14 54 14 54 32 40c6 4 8 14 5 21-22 15-52 15-74 0-3-7-1-17 5-21z', '#FF4F8B', -3, -3) + L('M-22 48l-3 15M-7 53l-1 15M9 53l1 15M24 48l3 15', '#fff', 4.6)],
     ['Argola que fala alto', [-46, 46].map(x => O(x, 27, 11, 'none', 8.5) + `<circle cx="${x}" cy="27" r="11" fill="none" stroke="#FFC61A" stroke-width="4"/>` + L(`M${x - 8} 21c2-3 4-4 7-5`, '#FFF0B8', 2.4)).join('')],
     ['Coroa de flores', L('M-46-24C-28-54 28-54 46-24', T, 8) + L('M-46-24C-28-54 28-54 46-24', '#22B573', 3.6) + [[-43, -28, '#FF4F8B', 6.5], [-24, -46, '#fff', 7.5], [2, -53, '#FF4F8B', 8.5], [27, -45, '#FFC61A', 7.5], [44, -27, '#fff', 6.5]].map(([x, y, c, r]) => flor(x, y, r, c, c === '#FFC61A' ? '#FF7A1A' : '#FFC61A', 2.2)).join('')],
+    ['Chapéu de palha', S('M-74-30C-70-46-40-54 0-54s70 8 74 24c2 9-12 9-22 5-32-9-72-9-104 0-10 4-24 4-22-5z', '#F5CE7A', -2, -4, 4, '#D9A24A') + L('M-62-33c20-9 40-12 62-12s42 3 62 12M-50-27c16-5 32-7 50-7s34 2 50 7', '#C98B3A', 2.2).replace('/>', ' stroke-dasharray="7 5"/>') + S('M-41-46C-42-78-28-94 0-94s42 16 41 48c-26-8-56-8-82 0z', '#F5CE7A', -5, -4, 4, '#D9A24A') + L('M-30-70c18-6 42-6 60 0M-24-82c14-4 34-4 48 0', '#C98B3A', 2.2).replace('/>', ' stroke-dasharray="7 5"/>') + S('M-41-46c0-5 0-9 1-13 26-8 54-8 80 0 1 4 1 8 1 13-26-8-56-8-82 0z', '#FF4F8B', -1, -2, 3.6) + G(29, -58, flor(0, 0, 8, '#fff', '#FFC61A', 2.4))],
+    ['Gorro da Mary', S('M-44-34C-60-40-68-22-62 0c2 9 8 14 13 10 8-7 10-24 9-38zM44-34C60-40 68-22 62 0c-2 9-8 14-13 10-8-7-10-24-9-38z', '#fff', -3, -3, 4, '#CFDCF0') + F('M-49-24c-7 2-9 12-6 22 5-4 8-12 8-21zM49-24c7 2 9 12 6 22-5-4-8-12-8-21z', '#DB9A8E') + S('M-51-26C-52-66-32-86 0-86s52 20 51 60c-30-10-72-10-102 0z', '#fff', -5, -4, 4, '#CFDCF0') + L('M-5-85c-2-6 0-11 5-13M3-85c1-6 5-8 9-8', T, 3.4) + E(-15, -61, 4.200, 5, T) + E(15, -61, 4.200, 5, T) + O(-16.300, -63, 1.700, '#fff') + O(13.700, -63, 1.700, '#fff') + F('M-6-53c0-5 12-5 12 0 0 4-3 6-6 6s-6-2-6-6z', '#5A4A66') + E(-25, -52, 4.500, 2.800, '#FFC9D9') + E(25, -52, 4.500, 2.800, '#FFC9D9') + S('M-54-24c-1-7 1-13 4-15 32-10 68-10 100 0 3 2 5 8 4 15-34-10-74-10-108 0z', AZ, -1, -3, 4) + L('M-38-41l-2 13M-20-45l-1 13M0-46v13M20-45l1 13M38-41l2 13', AZC, 3)],
+    ['Coroa de última hora', G(4, -54, S('M-36 4l-6-37c0-3 3-4 5-2l15 15L-3-46c1-3 5-3 6 0l19 26 15-15c2-2 5-1 5 2L36 4c-22 7-50 7-72 0z', '#FFC61A', -4, -3, 4, '#E8941A') + S('M-37 0c22 7 52 7 74 0l1 10c-24 8-52 8-76 0z', '#FFDC6A', -1, -2, 3.8, '#E8941A') + O(-39, -36, 4.500, '#FF4F8B', 3) + O(0, -49, 5, '#4FE0D0', 3) + O(39, -36, 4.500, '#FF4F8B', 3) + selo(CORACAO, 0, -13, .95, '#FF4F8B', 3) + O(-20, 7.500, 2.400, '#1E9BFF', 1.800) + O(0, 9.500, 2.400, '#FF4F8B', 1.800) + O(20, 7.500, 2.400, '#22B573', 1.800) + L('M-25-8l-3-14', '#FFF0B8', 3.400), 7, .82) + G(41, -39, L('M-6-10C-2-6 0-4 2 2', T, 3) + S('M-8 2h19v24l-9.500 6L-8 26z', '#FFF6E4', -1, -2, 3.4, '#E4D3B0') + O(1.500, 8, 2, T) + L('M-3 16h9M-3 21h6', '#FF4F8B', 2.2), 14)],
   ];
   /* tatuagens: traço fino azul-marinho. onde: [membro, quanto do caminho] */
   const tt = (d, e = 1) => `<path d="${d}" transform="scale(${e})" fill="none" stroke="#17306E" stroke-width="${2.4 / e}"/>`;
@@ -929,7 +989,7 @@ globalThis.NOVELA = {
   ];
 
   /* o que cada roupa cobre, medido em pixels; a Coleção avisa para ela não procurar à toa */
-  const COBRE = { 1: [1, 6], 4: [0, 1, 2, 3, 4, 5, 6], 5: [0, 4, 5], 6: [1, 2] };
+  const COBRE = { 1: [1, 6], 4: [0, 1, 2, 3, 4, 5, 6], 5: [0, 4, 5], 6: [1, 2], 8: [0, 4, 5] };
   const lugarTat = (i, v) => (COBRE[v.roupa] || []).includes(i) ? 'sob a roupa' : i === 3 && v.acessorio === 4 ? 'sob o cachecol' : TATUAGENS[i][3];
 
   /* --- Lariça ------------------------------------------------------------ */
@@ -1302,7 +1362,7 @@ globalThis.NOVELA = {
   const CHAVE = 'mala-de-ultima-hora', VERSAO = 1;
   const MIGRA = { /* 1: s => ({ ...s, v: 2, campoNovo: ... }) */ };
   const novo = () => ({ v: VERSAO, feitas: Array(48).fill(0), atual: 0, votos: {}, placas: {}, vistos: {}, visual: { cabelo: 0, roupa: 0, acessorio: 0, tattoos: [], pele: 2 }, opc: { mudo: false, musica: true, calmo: null, vibrar: true }, meio: null, redes: 0,
-    selos: Array(48).fill(0), quedas: {}, bonus: -1, cruz: {}, cruzMeio: null, lanches: Array(12).fill(0), livro: -1, fig: Array(6).fill(0) });
+    selos: Array(48).fill(0), quedas: {}, bonus: -1, cruz: {}, cruzMeio: null, lanches: Array(12).fill(0), livro: -1, fig: Array(6).fill(0), missoes: Array(6).fill(0) });
   let d = novo();
   const COMIDA = i => (i >> 1) * 8 + (i % 2 ? 4 : 0); /* fase que dá a comidinha i */
   function carregar() {
@@ -1312,6 +1372,7 @@ globalThis.NOVELA = {
       const n = novo(); d = { ...n, ...s, visual: { ...n.visual, ...s.visual }, opc: { ...n.opc, ...s.opc } };
       if (!Array.isArray(d.feitas) || d.feitas.length < 48) d.feitas = Object.assign(Array(48).fill(0), d.feitas);
       if (!Array.isArray(d.selos) || d.selos.length < 48) d.selos = Object.assign(Array(48).fill(0), d.selos);
+      if (!Array.isArray(d.missoes) || d.missoes.length < 6) d.missoes = Object.assign(Array(6).fill(0), d.missoes);
       /* quem já jogava antes da lancheira recebe os lanches que tinha ganhado */
       if (!s.lanches) d.lanches = d.lanches.map((_, i) => d.feitas[COMIDA(i)] ? 1 : 0);
     } catch { /* save ilegível: guarda cópia e começa limpo, sem travar */ try { localStorage.setItem(CHAVE + '-antigo', localStorage.getItem(CHAVE)); } catch {} d = novo(); }
@@ -1798,6 +1859,11 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   const LEAO = 6, DEZ = 10, selosTodos = () => d().selos.filter(x => x).length, temTattoo = n => n < LEAO ? tem(n, 3) : selosTodos() >= DEZ;
   const errosLivres = cap => tem(cap, 7) && quantos(cap) >= 5;
 
+  /* missões: o cosmético fica marcado pela estrela até ela conseguir */
+  const MI = MISSOES.LISTA, estrela = w => A.svg('-15 -15 30 30', `<path d="${A.EMB[2]}" fill="#FFC61A" stroke="#1B2A5B" stroke-width="3"/>`, w), LISTAS = { roupa: G.ROUPAS, cabelo: G.CABELOS, acessorio: G.ACESSORIOS }, FASEDE = { roupa: 1, cabelo: 6, acessorio: 5 };
+  const missaoDe = (g, n) => MI.findIndex(m => m.premio[0] === g && m.premio[1] === n), tenho = (g, n) => { const c = missaoDe(g, n); return !n || (c < 0 ? tem(n - 1, FASEDE[g]) : !!d().missoes[c]); };
+  const arteVis = (g, n, w) => g === 'roupa' ? G.roupaSo({ pele: d().visual.pele, roupa: n }) : busto({ pele: d().visual.pele, cabelo: d().visual.cabelo, [g]: n }, w), nomeMi = c => LISTAS[MI[c].premio[0]][MI[c].premio[1]][0];
+
   /* O prêmio de cada fase é fixo: 0..7 dentro do capítulo */
   function premio(cap, k) {
     const v = d().visual;
@@ -1847,17 +1913,26 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     const f = figurino(cap), n = d().fig[cap], todos = f.every(p => p.tenho), on = noFigurino(cap); if (!tem(cap, 1)) return '';
     return `<div class="nota conta fig"><div class="fig-l">${G.larica({ ...d().visual, ...Object.fromEntries(f.map(p => [p.g, p.n])) }, 'parada', 'feliz')}</div><span style="flex:1"><b>Figurino da cena</b>${f.map(p => p.nome + (p.tenho ? '' : ' (ainda não tem)')).join(' + ')}<br><span class="bolas">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span> ${n > 2 ? 'O Diretor amou!' : 'Vença assim e ganhe lanche'}</span>${todos && !on && n < 3 ? `<button class="btn menor papel" data-a="figurino" data-n="${cap}">Vestir</button>` : ''}</div>`;
   }
+  function quadroMissao(c) {
+    const s = d(), n = MI[c].n, ok = s.missoes[c], abre = s.feitas[n] || n <= s.atual;
+    return `<div class="nota conta missao ${ok ? 'feita' : ''}"><div class="mi-ic">${arteVis(...MI[c].premio, 76)}${estrela(28)}</div><span style="flex:1"><b>${ok ? 'Missão cumprida!' : 'Missão da fase ' + (n % 8 + 1)}</b>${ok ? nomeMi(c) + ' já é seu.' : X.missoes[c][0] + `<small>Vale: ${nomeMi(c)}</small>`}</span>${ok || !abre ? '' : `<button class="btn menor sol" data-a="fase" data-n="${n}">Ir</button>`}</div>`;
+  }
+  /* a festa da missão vem num cartão só dela, com a Lariça já vestindo o prêmio */
+  function missao(c) {
+    const [g, n] = MI[c].premio, v = { ...d().visual, [g]: n };
+    cartao(cenaFundo(c, MI[c].n % 8) + visualCartao() + `<div class="titulao topo-t longo">Missão cumprida!</div><div class="danca"><div class="l">${G.larica(v, 'danca', 'rindo')}</div><div class="m">${G.mary('danca')}</div></div><div class="papel premio mi"><span class="fita">Só sai aqui!</span><div class="ic"><div class="cor">${A.coracao(104)}</div><div class="obj2">${arteVis(g, n, 64)}</div></div><div style="flex:1"><b>${nomeMi(c)}</b></div><button class="btn menor sol" style="width:92px;padding:3px 4px 0" data-a="usar" data-g="${g}" data-n="${n}">${usando([g, n]) ? 'Usando' : 'Usar'}</button><p>${X.missoes[c][1]}</p></div><button class="btn" data-a="segue">Próxima</button>`);
+  }
   function album(cap) {
     const s = d(), at = s.atual; capAlbum = cap = cap ?? Math.min(5, Math.floor(Math.min(at, 47) / 8));
-    const c = X.caps[cap], selo = (nome, k) => { const n = cap * 8 + k, ok = s.feitas[n], vez = n === at && !ok, abre = ok || n <= at; return `<button class="selo ${ok ? 'feita' : vez ? 'vez' : 'longe'}" ${abre ? `data-a="fase" data-n="${n}"` : 'data-a="longe"'}><i>${ok ? premio(cap, k).arte : k + 1}</i><span>${nome}</span>${ok ? `<b class="co">${s.selos[n] ? seloArte(30) : '<em></em>'}</b>` : ''}</button>`; }, qs = quantos(cap);
+    const c = X.caps[cap], selo = (nome, k) => { const n = cap * 8 + k, ok = s.feitas[n], vez = n === at && !ok, abre = ok || n <= at; return `<button class="selo ${ok ? 'feita' : vez ? 'vez' : 'longe'}" ${abre ? `data-a="fase" data-n="${n}"` : 'data-a="longe"'}><i>${ok ? premio(cap, k).arte : k + 1}</i><span>${nome}</span>${MI[cap].n === n ? `<b class="mi-s ${s.missoes[cap] ? 'on' : ''}">${estrela(24)}</b>` : ''}${ok ? `<b class="co">${s.selos[n] ? seloArte(30) : '<em></em>'}</b>` : ''}</button>`; }, qs = quantos(cap);
     tela(`<div class="fundo-papel" style="position:absolute;inset:0">${cab('Álbum', 'inicio', (s.feitas.some(x => x) ? rostoBt() : '') + somBt())}<div class="rolagem" style="top:calc(62px + var(--at))">` +
-      `<div class="capa ${qs === 8 ? 'ouro' : ''}">${CENAS.cena(cap, hora(cap)).replace('preserveAspectRatio="xMidYMid slice"', '')}<b>${cap + 1}. ${c.nome}</b></div><div class="selos">${c.fases.map(selo).join('')}</div>` +
+      `<div class="capa ${qs === 8 ? 'ouro' : ''}">${CENAS.cena(cap, hora(cap)).replace('preserveAspectRatio="xMidYMid slice"', '')}<b>${cap + 1}. ${c.nome}</b></div><div class="pag">${X.caps.map((q, i) => `<button data-a="album" data-n="${i}" class="${i === cap ? 'on' : ''}" ${i * 8 > at ? 'disabled' : ''} aria-label="Capítulo ${i + 1}">${i + 1}</button>`).join('')}</div><div class="selos">${c.fases.map(selo).join('')}</div>` +
       `<div class="nota conta">${seloArte(38)}<span><b>Selos da Planilha: ${qs} de 8</b>${errosLivres(cap) ? 'Erros de gravação liberados!' : 'Vença sem Improvisa! e ela carimba. Cinco selos soltam os erros de gravação.'}${selosTodos() < DEZ ? ` Dez no álbum todo dão uma tatuagem (tem ${selosTodos()}).` : ''}</span></div>` +
-      quadroFig(cap) +
+      quadroMissao(cap) + quadroFig(cap) +
       (tem(cap, 2) ? `<div class="dupla" style="margin-top:16px"><button class="btn menor sol" data-a="cruz" data-n="${cap}">${tem(cap, 7) ? 'Cruzada 1' : 'Palavras cruzadas'}</button>${tem(cap, 7) ? `<button class="btn menor sol" data-a="cruz" data-n="${cap + 6}">Cruzada 2</button>` : ''}</div>` : '') +
       (s.vistos['a' + cap] ? `<div class="dupla" style="margin-top:16px">${tem(cap, 7) ? `<button class="btn menor rosa" data-a="dump" data-n="${cap}">Dump</button>` : ''}<button class="btn menor papel" data-a="novela" data-n="${cap}">Novela</button></div>` : `<div class="nota">${c.abre}</div>`) +
       (errosLivres(cap) ? `<button class="btn menor papel" style="margin-top:16px" data-a="erros" data-n="${cap}">Erros de gravação</button>` : '') +
-      `<div class="pag">${X.caps.map((q, i) => `<button data-a="album" data-n="${i}" class="${i === cap ? 'on' : ''}" ${i * 8 > at ? 'disabled' : ''} aria-label="Capítulo ${i + 1}">${i + 1}</button>`).join('')}</div></div></div>`);
+      '</div></div>');
   }
 
   function dump(cap, novo) {
@@ -1879,9 +1954,10 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     if (onde) { de = onde; if (!VIS.includes(ab)) ab = 'roupa'; } ab = q || ab; const s = d(), naFase = de === 'jogo', v = s.visual, vis = VIS.includes(ab);
     const trancada = (cap, k) => `<div class="peca nao"><span class="q">?</span>${X.caps[cap].curto}, fase ${k + 1}</div>`;
     const bt = (g, n, nome, arte, on) => `<button class="peca ${on ? 'on' : ''}" data-a="vestir" data-g="${g}" data-n="${n}">${arte}<span>${nome}</span></button>`;
+    const daMissao = c => `<div class="peca nao"><span class="q">${estrela(46)}</span>Missão: ${X.caps[c].curto}, fase ${MI[c].n % 8 + 1}</div>`;
     let g = '';
     const lista = { cabelo: [G.CABELOS, 6, n => busto({ pele: v.pele, cabelo: n })], roupa: [G.ROUPAS, 1, n => G.roupaSo({ pele: v.pele, roupa: n })], acessorio: [G.ACESSORIOS, 5, n => busto({ ...v, acessorio: n })] }[ab];
-    if (lista) g = lista[0].map((o, n) => !n || tem(n - 1, lista[1]) ? bt(ab, n, o[0], lista[2](n), v[ab] === n) : trancada(n - 1, lista[1])).join('');
+    if (lista) g = lista[0].map((o, n) => tenho(ab, n) ? bt(ab, n, o[0], lista[2](n), v[ab] === n) : missaoDe(ab, n) >= 0 ? daMissao(missaoDe(ab, n)) : trancada(n - 1, lista[1])).join('');
     else if (ab === 'tattoos') g = G.TATUAGENS.map((o, n) => temTattoo(n) ? bt(ab, n, `${o[0]}<small>${G.lugarTat(n, v)}</small>`, tattoo(n, 64), v.tattoos.includes(n)) : n < LEAO ? trancada(n, 3) : `<div class="peca nao"><span class="q">?</span>Dez selos (tem ${selosTodos()})</div>`).join('');
     else if (ab === 'pele') g = G.PELES.map((o, n) => bt('pele', n, 'Tom ' + (n + 1), A.svg('0 0 64 64', `<circle cx="32" cy="32" r="26" fill="${o[0]}" stroke="#1B2A5B" stroke-width="4"/>`), v.pele === n)).join('');
     else if (ab === 'comidas') g = X.comidas.map((o, n) => tem(n >> 1, n % 2 ? 4 : 0) ? `<div class="peca lan ${s.lanches[n] ? '' : 'zerado'}"><b class="qt">×${s.lanches[n]}</b>${comida(n, 60)}<span>${o[0]}<small>+1 ${X.ajuda[X.lanche[n]]}</small></span></div>` : trancada(n >> 1, n % 2 ? 4 : 0)).join('');
@@ -1905,7 +1981,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     const v = d().visual, p = !rede && premio(cap, k);
     cartao(cenaFundo(cap, k) + (selo ? `<div class="carimbo">${seloArte(84)}<span>Sem improvisar</span></div>` : '') + visualCartao() + `<div class="titulao topo-t">${X.vitoria[(cap * 8 + k + (rede ? d().redes : 0)) % X.vitoria.length]}</div><div class="danca"><div class="l">${G.larica(v, 'danca', 'rindo')}</div><div class="m">${G.mary('danca')}</div></div>` +
       /* fase repetida não mostra o prêmio de novo: ele já foi entregue na primeira vitória */
-      (p && !inedita ? `<div class="papel repetida"><b>Fase repetida</b>${d().selos[cap * 8 + k] ? 'O prêmio daqui já está na Coleção.' : 'O prêmio já é seu. Falta o selo: vença sem Improvisa!'}</div>` : '') +
+      (p && !inedita ? `<div class="papel repetida"><b>Fase repetida</b>${MI[cap].n === cap * 8 + k && !d().missoes[cap] ? 'O prêmio já é seu. Falta a missão: ' + X.missoes[cap][0][0].toLowerCase() + X.missoes[cap][0].slice(1) : d().selos[cap * 8 + k] ? 'O prêmio daqui já está na Coleção.' : 'O prêmio já é seu. Falta o selo: vença sem Improvisa!'}</div>` : '') +
       (p && inedita ? `<div class="papel premio"><span class="fita">Ganhou!</span><div class="ic"><div class="cor">${A.coracao(104)}</div><div class="obj2">${p.arte}</div></div><div style="flex:1"><small>${p.tipo}</small><b>${p.nome}</b></div>${p.usar ? `<button class="btn menor sol" style="width:92px;padding:3px 4px 0" data-a="usar" data-g="${p.usar[0]}" data-n="${p.usar[1]}">${usando(p.usar) ? 'Usando' : 'Usar'}</button>` : ''}</div>` : '') +
       (selo && selosTodos() === DEZ ? `<div class="papel ganhou-l tat">${tattoo(LEAO, 50)}<span><small>Dez selos! Tatuagem nova</small>${G.TATUAGENS[LEAO][0]}</span><button class="btn menor sol" style="width:84px;padding:3px 4px 0" data-a="usar" data-g="tattoos" data-n="${LEAO}">Usar</button></div>` : '') +
       (lanche ? `<div class="papel ganhou-l">${comida(lanche.n, 44)}<span><small>${lanche.pq}</small>+1 ${X.comidas[lanche.n][0]}</span></div>` : '') +
@@ -1980,7 +2056,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   }
   globalThis.TELAS = { capAlbum: () => capAlbum,
     /* voltou do visual: o que ficou esperando na tela aparece já com a roupa nova */
-    vestida() { const v = d().visual, q = document.querySelector('.danca .l'); if (q) q.innerHTML = q.parentNode.classList.contains('triste') ? G.larica(v, 'pensa', 'ops') : G.larica(v, 'danca', 'rindo'); document.querySelectorAll('.rosto').forEach(b => b.innerHTML = G.laricaRosto(v)); document.querySelectorAll('#cartao [data-a=usar]').forEach(b => b.textContent = usando([b.dataset.g, +b.dataset.n]) ? 'Usando' : 'Usar'); }, IC, cena, passo, viu, pagina, enfim, derrota, lancheira, cruz, cruzFim, figurino, noFigurino, totalLanches, quantos, errosLivres, inicio, album, dump, colecao, opcoes, vitoria, novela, placa, voto, apurar, confissao, premio, hora, calmo, usando, fecharCartao() { $('#cartao').hidden = true; $('#cartao').innerHTML = ''; }, fecharTela() { $('#tela').hidden = true; $('#tela').innerHTML = ''; } };
+    vestida() { const v = d().visual, q = document.querySelector('.danca .l'); if (q) q.innerHTML = q.parentNode.classList.contains('triste') ? G.larica(v, 'pensa', 'ops') : G.larica(v, 'danca', 'rindo'); document.querySelectorAll('.rosto').forEach(b => b.innerHTML = G.laricaRosto(v)); document.querySelectorAll('#cartao [data-a=usar]').forEach(b => b.textContent = usando([b.dataset.g, +b.dataset.n]) ? 'Usando' : 'Usar'); }, IC, cena, passo, viu, pagina, enfim, derrota, lancheira, cruz, cruzFim, figurino, noFigurino, totalLanches, quantos, errosLivres, inicio, album, missao, estrela, dump, colecao, opcoes, vitoria, novela, placa, voto, apurar, confissao, premio, hora, calmo, usando, fecharCartao() { $('#cartao').hidden = true; $('#cartao').innerHTML = ''; }, fecharTela() { $('#tela').hidden = true; $('#tela').innerHTML = ''; } };
 })();
 </script>
 <script>
@@ -1991,7 +2067,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   S.carregar();
   let n = 0, rede = null, fila = [], inedita = false, tutor = 0, falaT = 0, travaT = 0;
   /* ajudas da partida: improvisos, desfazer e faros são contados; usou = improvisou nesta tentativa */
-  let aj = { imp: 1, des: 2, faro: 1, lan: 1, usou: 0 }, seloNovo = false, quedaRede = 0, lancheNovo = null;
+  let aj = { imp: 1, des: 2, faro: 1, lan: 1, usou: 0 }, seloNovo = false, quedaRede = 0, lancheNovo = null, mi = -1, missaoNova = -1;
   SOM.mudo = S.d.opc.mudo; SOM.musicaOk = S.d.opc.musica;
 
   function aplicarCalmo() { document.body.classList.toggle('calmo', T.calmo()); TAB.calmo(T.calmo()); }
@@ -2017,6 +2093,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     if (ls.length) h += `<span class="obj">${ls.map(([l, i]) => `<span class="lt ${e.fora[i] && !e.seg.includes(i) ? 'on' : ''}">${l}</span>`).join('')}</span>`;
     const fo = f.it.filter(p => p.tipo === 'foto').length / 2; if (fo) { const ok = f.it.filter((p, i) => p.tipo === 'foto' && e.fora[i]).length / 2; h += `<span class="obj">${ARTE.metade(0, 22)}${ok}/${fo}</span>`; }
     const m = f.it.findIndex(p => p.tipo === 'mary'); if (m >= 0) h += `<span class="obj ${e.fora[m] ? '' : 'falta'}">${GENTE.maryRosto(22)}</span>`;
+    const mv = mi >= 0 && TAB.ativo(); if (mv) { const v = missaoViva(); h += `<span class="obj mis ${v ? '' : 'falta'}">${T.estrela(24)}${v ? `<b>${MISSOES.placar(mi, f, e)}</b>` : ''}</span>`; } $('#objetivo').toggleAttribute('data-a', mi >= 0); if (mi >= 0) $('#objetivo').dataset.a = 'missao';
     const o = $('#objetivo'); if (o.dataset.h !== h) { /* só mexe no que mudou, para a letra pular uma vez */ o.dataset.h = h; o.innerHTML = h; }
     $('#b-mary').classList.toggle('fora', m >= 0 && !e.fora[m]);
   }
@@ -2026,8 +2103,15 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   function acabouAjuda(k) { if (temLanche(k)) return lanchar(); SOM.toca('nao'); fala(X.semAjuda[k], 1500, true); }
   function lanchar() { const q = $('#travou'); clearTimeout(travaT); calar(); SOM.toca('abre', 3, .5); q.innerHTML = T.lancheira(); q.hidden = false; }
   function maryDiz(p) { const b = $('#b-mary'); if (b.dataset.p !== p) { b.dataset.p = p; b.innerHTML = GENTE.mary(p); } }
+  /* --- Missão da fase: mi é o capítulo dela, ou -1 se a fase não tem missão ou ela já foi cumprida.
+     O que a fase conta (letras, malas, gelo) fica em estado().mi, então desfazer traz a missão de volta. Ajuda proibida usada fica em aj.u e não volta. */
+  const missaoViva = () => mi >= 0 && !TAB.estado().mi && !(MISSOES.LISTA[mi].sem || []).some(k => aj.u[k]);
+  function conferir() { const e = TAB.estado(); if (!missaoViva() || !MISSOES.quebrou(mi, TAB.fase(), e)) return; e.mi = 1; fala(aj.des ? 'A missão escapou. Desfazer traz ela de volta!' : 'A missão escapou, mas a fase continua!', 2600, true); }
+  /* primeira vez que ela toca numa ajuda proibida: avisa em vez de gastar. Na última chance, não atrapalha */
+  function avisa(k) { if (aj.avi || !missaoViva() || !(MISSOES.LISTA[mi].sem || []).includes(k) || !$('#travou').hidden) return false; aj.avi = 1; SOM.toca('nao'); fala('A missão é sem ajuda. Quer mesmo? Toque de novo!', 2800, true); return true; }
+  function usou(k) { const era = missaoViva(); aj.u[k] = (aj.u[k] || 0) + 1; if (era && !missaoViva()) fala('A missão fica pra próxima. A fase continua!', 2400, true); }
   /* balão: sobre a mesa do Segura aí, para nunca tapar a bagunça; com alto = true fica logo acima dela */
-  function fala(t, ms, alto) { const q = $('#fala'), r = TAB.regua(); q.textContent = t; q.style.bottom = (alto ? r.h - r.campoB - 6 : r.h - r.segY - 26) + 'px'; q.hidden = false; q.style.animation = 'none'; q.offsetWidth; q.style.animation = ''; clearTimeout(falaT); if (ms) falaT = setTimeout(() => q.hidden = true, ms); }
+  function fala(t, ms, alto, extra) { const q = $('#fala'), r = TAB.regua(); q.textContent = t; if (extra) { const s = document.createElement('small'); s.innerHTML = T.estrela(20) + '<span></span>'; s.lastChild.textContent = extra; q.append(s); } q.style.bottom = (alto ? r.h - r.campoB - 6 : r.h - r.segY - 26) + 'px'; q.hidden = false; q.style.animation = 'none'; q.offsetWidth; q.style.animation = ''; clearTimeout(falaT); if (ms) falaT = setTimeout(() => q.hidden = true, ms); }
   function calar() { $('#fala').hidden = true; clearTimeout(falaT); }
   function mao() { const p = tutor > 0 && TAB.ativo() && TAB.apontar(); $('#mao').hidden = !p; if (p) { $('#mao').style.left = p.x - 12 + 'px'; $('#mao').style.top = p.y + 8 + 'px'; } }
 
@@ -2036,15 +2120,16 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     const dig = S.digital(f), m = S.d.meio, volta = m && m.dig === dig && !op.novo ? m : null, id = `${cap + 1}-${k + 1}`;
     T.fecharTela(); T.fecharCartao(); $('#travou').hidden = true; calar(); $('#mao').hidden = true; $('#b-improvisa').classList.remove('chama'); $('#objetivo').dataset.h = '';
     $('#b-visual').hidden = !S.d.feitas.some(x => x); T.vestida(); $('#nome-fase').textContent = rede ? 'Modo sem fim' : X.caps[cap].fases[k]; $('#nome-fase').classList.toggle('longo', $('#nome-fase').textContent.length > 24); $('#jogo').hidden = false;
-    inedita = seloNovo = false; if (!rede) quedaRede = 0;
+    inedita = seloNovo = false; missaoNova = -1; mi = rede ? -1 : MISSOES.LISTA.findIndex((m, c) => m.n === n && !S.d.missoes[c]); if (!rede) quedaRede = 0;
     /* 1 Improvisa!, 2 desfazer, 1 faro: as faixas de receitas.mjs contam com isso. A Mary traz improviso a mais na 4ª e na 6ª derrota; a cruzada da história dá um para a fase seguinte. */
-    const quedas = rede ? quedaRede : S.d.quedas[n] || 0, mais = quedas > 5 ? 2 : quedas > 3 ? 1 : 0, extra = S.d.livro === 5 ? 1 : 0; aj = volta && volta.aj ? { lan: 1, ...volta.aj } : { imp: 1 + Math.max(mais, S.d.livro === 2 && quedas ? 1 : 0) + extra + (!rede && S.d.bonus === n ? 1 : 0), des: 2 + (S.d.livro === 0 ? 1 : extra), faro: 1 + (S.d.livro === 4 ? 2 : extra), lan: 1, usou: 0 }; lancheNovo = null; ajudas();
+    const quedas = rede ? quedaRede : S.d.quedas[n] || 0, mais = quedas > 5 ? 2 : quedas > 3 ? 1 : 0, extra = S.d.livro === 5 ? 1 : 0; aj = volta && volta.aj ? { lan: 1, ...volta.aj } : { imp: 1 + Math.max(mais, S.d.livro === 2 && quedas ? 1 : 0) + extra + (!rede && S.d.bonus === n ? 1 : 0), des: 2 + (S.d.livro === 0 ? 1 : extra), faro: 1 + (S.d.livro === 4 ? 2 : extra), lan: 1, usou: 0 }; aj.u = aj.u || { imp: aj.usou }; lancheNovo = null; ajudas();
     maryDiz('sentada'); musicaDe(cap); tutor = id === '1-1' && !S.d.feitas[0] && !volta ? 3 : 0;
     await TAB.abrir(f, {
       id: id + (rede ? 'r' + rede.s : ''), cap, hora: rede ? rede.s % 3 : T.hora(cap, k), calmo: T.calmo(), fila: S.d.livro === 1 ? 4 : 3, estado: volta && volta.e, hist: volta && volta.hist, vibrar: () => S.d.opc.vibrar,
       jogada(i, ev, travou) {
         if (tutor > 0) { tutor--; $('#mao').hidden = true; if (tutor) setTimeout(mao, 480); else calar(); } else calar();
         if (ev.some(a => a.t === 'segura') && !S.d.vistos.segura) { S.d.vistos.segura = 1; fala(X.segura, 2600, true); }
+        conferir();
         const e = TAB.estado(), f = TAB.fase(); $('#b-improvisa').classList.toggle('chama', aj.imp > 0 && e.seg.length >= f.vagas - 1 && !ev.some(a => a.t === 'fim'));
         clearTimeout(travaT); if (travou) { travaT = setTimeout(emperrou, aj.imp ? 700 : 950); if (!aj.imp) TAB.chacoalha(); } else $('#travou').hidden = true;
         setTimeout(objetivo, 260); guardar();
@@ -2054,13 +2139,13 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
       mary() { objetivo(); maryDiz('feliz'); }, fim: acabou,
     });
     objetivo(); if (volta && M.travou(f, TAB.estado())) emperrou();
-    if (!volta) { const r = !rede && !S.d.feitas[n] && X.regra[id]; if (r) fala(r, id === '1-1' ? 0 : 4200); else if (mais) fala('Mary trouxe um improviso a mais!', 2800); else if (!rede && S.d.bonus === n) fala('A cruzada rendeu um improviso a mais!', 2800); else if (!rede && S.d.feitas[n] && !S.d.selos[n]) fala('Valendo o selo: sem improvisar!', 2600); else if (S.d.livro >= 0 && !r) fala('Na bolsa: ' + X.poder[S.d.livro], 2200); if (tutor) setTimeout(mao, 700); }
+    if (!volta) { const r = !rede && !S.d.feitas[n] && X.regra[id]; if (mi >= 0) fala(r || (mais ? 'Mary trouxe um improviso a mais!' : S.d.bonus === n ? 'A cruzada rendeu um improviso a mais!' : 'Valendo missão!'), 6000, false, X.missoes[mi][0]); else if (r) fala(r, id === '1-1' ? 0 : 4200); else if (mais) fala('Mary trouxe um improviso a mais!', 2800); else if (!rede && S.d.bonus === n) fala('A cruzada rendeu um improviso a mais!', 2800); else if (!rede && S.d.feitas[n] && !S.d.selos[n]) fala('Valendo o selo: sem improvisar!', 2600); else if (S.d.livro >= 0 && !r) fala('Na bolsa: ' + X.poder[S.d.livro], 2200); if (tutor) setTimeout(mao, 700); }
     guardar();
   }
   /* a lancheira guarda até 9 de cada. Se a comidinha sorteada não cabe, vem outra já conhecida, para o "+1" da tela ser sempre verdade */
   const cabeLanche = i => { const l = S.d.lanches, ok = l.map((q, k) => q < 9 && S.d.feitas[(k >> 1) * 8 + (k % 2 ? 4 : 0)] ? k : -1).filter(k => k >= 0); return l[i] < 9 ? i : ok.length ? ok[Math.random() * ok.length | 0] : -1; };
   /* a vitória vale na última peça, não na tela de festa: fechar o navegador no meio da comemoração não perde nada */
-  function registrar() { S.d.meio = null; if (aj.valeu) return; aj.valeu = 1; /* roda na última peça e de novo na festa: só a primeira conta */ if (!rede) { delete S.d.quedas[n]; if (S.d.bonus === n) S.d.bonus = -1; if (!aj.usou && !S.d.selos[n]) { S.d.selos[n] = 1; seloNovo = true; } } quedaRede = 0; if (!rede && !S.d.feitas[n]) { S.d.feitas[n] = 1; inedita = true; const k = n % 8, c = n >> 3; if (k === 0 || k === 4) S.d.lanches[c * 2 + (k ? 1 : 0)]++; }
+  function registrar() { S.d.meio = null; if (aj.valeu) return; aj.valeu = 1; /* roda na última peça e de novo na festa: só a primeira conta */ if (!rede) { delete S.d.quedas[n]; if (S.d.bonus === n) S.d.bonus = -1; if (!aj.usou && !S.d.selos[n]) { S.d.selos[n] = 1; seloNovo = true; } } quedaRede = 0; if (missaoViva()) { S.d.missoes[mi] = 1; missaoNova = mi; } if (!rede && !S.d.feitas[n]) { S.d.feitas[n] = 1; inedita = true; const k = n % 8, c = n >> 3; if (k === 0 || k === 4) S.d.lanches[c * 2 + (k ? 1 : 0)]++; }
     /* lanche a mais: vencer no figurino do Diretor (3 por capítulo) ou vencer no Modo sem fim */
     const cp = n >> 3, dar = (i, pq) => { i = cabeLanche(i); if (i < 0) return; S.d.lanches[i]++; lancheNovo = { n: i, pq }; }; if (rede) dar(Math.random() * (Math.min(6, (S.d.atual >> 3)) * 2) | 0, 'Modo sem fim'); else if (S.d.fig[cp] < 3 && T.noFigurino(cp)) { S.d.fig[cp]++; dar(cp * 2 + S.d.fig[cp] % 2, 'Figurino aprovado ' + S.d.fig[cp] + '/3'); }
     while (S.d.atual < 48 && S.d.feitas[S.d.atual]) S.d.atual++; S.gravar(); }
@@ -2095,6 +2180,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     }
     /* cinco selos no capítulo terminado: erros de gravação, logo depois da vitória */
     if (!rede && T.errosLivres(cap) && !S.d.vistos['e' + cap]) { const onde = ined && k === 7 && cap < 5 ? fila.length - 2 : fila.length; fila.splice(onde, 0, () => T.cena('e', cap)); }
+    if (missaoNova >= 0) { const c = missaoNova; fila.unshift(() => { T.missao(c); SOM.toca('premio'); setTimeout(() => SOM.toca('latido'), 420); }); }
     const depois = n + 1; fimPend = rede ? () => sortearRede() : depois < 48 ? () => jogar(depois, { novo: true }) : () => irInicio();
     if (cap < 5 && k === 7) SOM.preparar(cap + 1);
   }
@@ -2140,6 +2226,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
         if (pend.length) { n = c * 8 + 7; T.fecharTela(); fila = pend; fimPend = () => ACOES.continuar(); return segue(); }
       }
        if (!m && q && q.naFila) { n = q.id * 8 + 2; T.fecharTela(); fimPend = () => jogar(S.d.atual); return cruzar(q.id, true); } if (m && m.rede) return jogar(m.n, { rede: m.rede }); if (m) return jogar(m.n); S.d.atual > 47 ? sortearRede() : jogar(S.d.atual); },
+    missao() { if (mi >= 0 && TAB.ativo()) fala(missaoViva() ? 'Missão da fase' : TAB.estado().mi && aj.des ? 'Desfazer traz ela de volta' : 'Fica pra próxima', 4200, false, X.missoes[mi][0]); },
     visual, voltar() { const v = volta; volta = null; v ? v() : irInicio(); },
     album: b => { sair(); T.album(b.dataset.n === undefined ? undefined : +b.dataset.n); }, colecao: b => T.colecao(b.dataset.q), opcoes: b => T.opcoes(b.dataset.n), rede: sortearRede,
     fase: b => jogar(+b.dataset.n), longe() { SOM.toca('nao'); }, dump: b => T.dump(+b.dataset.n), proxima: segue, segue,
@@ -2161,7 +2248,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     usar(b) { const v = S.d.visual, g = b.dataset.g, i = +b.dataset.n; if (g === 'livro') S.d.livro = i; else if (g === 'tattoos') { if (!v.tattoos.includes(i)) v.tattoos.push(i); } else v[g] = i; S.gravar(); b.textContent = 'Usando'; const l = document.querySelector('.danca .l'); if (l && g !== 'livro') l.innerHTML = GENTE.larica(v, 'danca', 'rindo'); SOM.toca('premio'); },
     opc(b) { const k = b.dataset.k, o = S.d.opc; if (k === 'calmo') o.calmo = !T.calmo(); else o[k] = !o[k]; SOM.mudo = o.mudo; SOM.musicaOk = o.musica; SOM.volume(); S.gravar(); aplicarCalmo(); T.opcoes(); },
     apagar() { S.apagar(); irInicio(); },
-    desfaz() { if (!aj.des) return acabouAjuda('des'); if (TAB.desfazer()) { aj.des--; ajudas(); $('#travou').hidden = true; clearTimeout(travaT); $('#b-improvisa').classList.remove('chama'); objetivo(); guardar(); } },
+    desfaz() { if (!aj.des) return acabouAjuda('des'); if (TAB.historico().length && avisa('des')) return; if (TAB.desfazer()) { aj.des--; calar(); usou('des'); ajudas(); $('#travou').hidden = true; clearTimeout(travaT); $('#b-improvisa').classList.remove('chama'); objetivo(); guardar(); } },
     desisto() { clearTimeout(travaT); perdeu(); },
     denovo() { if (!$('#jogo').hidden && !$('#travou').hidden) queda(); /* desistir lotado conta como derrota: a Mary ajuda igual */ clearTimeout(travaT); S.d.meio = null; jogar(n, { novo: true, rede }); },
     palavra(b) {
@@ -2174,10 +2261,10 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return; if (b.dataset.a !== 'longe') SOM.toca('botao'); ACOES[b.dataset.a](b); });
   $('#b-voltar').innerHTML = T.IC.volta; $('#b-voltar').dataset.a = 'album'; document.querySelector('#barra .b-som').dataset.a = 'som'; $('#b-desfaz').innerHTML = T.IC.desfaz; $('#b-desfaz').dataset.a = 'desfaz'; $('#mao').innerHTML = T.IC.mao;
   $('#b-improvisa').onclick = () => {
-    if (!TAB.ativo()) return; if (!aj.imp) return acabouAjuda('imp'); const era = aj.usou; aj.imp--; aj.usou = 1; /* conta antes: o improviso pode fechar a última mala */
-    if (TAB.improvisar()) { $('#travou').hidden = true; clearTimeout(travaT); $('#b-improvisa').classList.remove('chama'); } else { aj.imp++; aj.usou = era; } ajudas();
+    if (!TAB.ativo()) return; if (!aj.imp) return acabouAjuda('imp'); if (avisa('imp')) return; const era = aj.usou, viva = missaoViva(); aj.imp--; aj.usou = 1; aj.u.imp = (aj.u.imp || 0) + 1; /* conta antes: o improviso pode fechar a última mala */
+    if (TAB.improvisar()) { $('#travou').hidden = true; clearTimeout(travaT); $('#b-improvisa').classList.remove('chama'); if (viva && !missaoViva() && !TAB.estado().mi) fala('A missão fica pra próxima. A fase continua!', 2400, true); } else { aj.imp++; aj.usou = era; aj.u.imp--; } ajudas();
   };
-  $('#b-mary').onclick = () => { if ($('#b-mary').classList.contains('fora')) return fala('Cadê a Mary?', 1200); if (!aj.faro) return acabouAjuda('faro'); SOM.toca('latido', 0, .7); if (TAB.farejar()) { aj.faro--; ajudas(); guardar(); } else fala(aj.imp ? 'Au! Improvisa!' : 'Au…', 1600); };
+  $('#b-mary').onclick = () => { if ($('#b-mary').classList.contains('fora')) return fala('Cadê a Mary?', 1200); if (!aj.faro) return acabouAjuda('faro'); if (avisa('faro')) return; SOM.toca('latido', 0, .7); if (TAB.farejar()) { aj.faro--; usou('faro'); objetivo(); ajudas(); guardar(); } else fala(aj.imp ? 'Au! Improvisa!' : 'Au…', 1600); };
 
   /* --- Celular -------------------------------------------------------------- */
   for (const e of ['pointerdown', 'touchend', 'click']) addEventListener(e, () => SOM.acordar(), { passive: true, capture: true });
