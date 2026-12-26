@@ -28,9 +28,12 @@ canvas{position:absolute;inset:0;touch-action:none}
 #barra{position:absolute;left:0;right:0;top:0;padding:calc(6px + var(--at)) 8px 0;pointer-events:none;z-index:2}
 #barra button{pointer-events:auto}
 .linha{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nome-fase.longo{font-size:14px}
 #nome-fase{flex:1;text-align:center;font-size:18px;line-height:1.05;color:#fff;text-shadow:0 0 3px var(--tinta),0 2px 0 var(--tinta),2px 0 0 var(--tinta),-2px 0 0 var(--tinta),0 -2px 0 var(--tinta),1px 2px 0 var(--tinta),-1px 2px 0 var(--tinta)}
 .redondo{width:46px;height:46px;border-radius:50%;background:var(--papel);border:3px solid var(--tinta);box-shadow:0 0 0 2.5px #fff,0 5px 0 1px rgba(27,42,91,.45);display:grid;place-items:center;flex:none}
 .redondo svg{width:26px;height:26px}
+.redondo.rosto{background:var(--claro);overflow:hidden}.redondo.rosto svg{width:46px;height:46px;margin-top:3px}#b-visual{margin-left:7px}
+.visual-cartao{position:absolute;top:calc(10px + var(--at));left:12px;z-index:3;display:flex;align-items:center;height:46px;padding:0 13px 0 0;border-radius:23px;background:var(--papel);border:3px solid var(--tinta);box-shadow:0 0 0 2.5px #fff,0 5px 0 1px rgba(27,42,91,.45)}.visual-cartao .redondo{margin-left:-3px;box-shadow:none}.visual-cartao b{font-weight:400;font-size:18px;padding:2px 0 0 8px}
 .redondo.grande{width:58px;height:58px}.redondo.grande svg{width:32px;height:32px}
 #objetivo{margin:5px auto 0;display:flex;gap:7px;align-items:center;justify-content:center;height:28px;background:rgba(255,246,228,.95);border:2.5px solid var(--tinta);border-radius:14px;width:max-content;max-width:100%;padding:0 10px;font-size:16px}
 #objetivo svg{width:22px;height:22px}
@@ -129,7 +132,7 @@ canvas{position:absolute;inset:0;touch-action:none}
 
 /* telas */
 #tela{background:#7FD4FF;isolation:isolate}
-#cartao{isolation:isolate}
+#cartao,#jogo{isolation:isolate}
 .cab{display:flex;align-items:center;gap:10px;padding:calc(8px + var(--at)) 10px 8px;position:relative;z-index:2}.cab h1{flex:1;text-align:center;font-weight:400;font-size:24px;line-height:1}.cena+.cab h1{color:#fff;text-shadow:2.6px 0.0px 0 var(--tinta),2.4px 1.0px 0 var(--tinta),1.8px 1.8px 0 var(--tinta),1.0px 2.4px 0 var(--tinta),0.0px 2.6px 0 var(--tinta),-1.0px 2.4px 0 var(--tinta),-1.8px 1.8px 0 var(--tinta),-2.4px 1.0px 0 var(--tinta),-2.6px 0.0px 0 var(--tinta),-2.4px -1.0px 0 var(--tinta),-1.8px -1.8px 0 var(--tinta),-1.0px -2.4px 0 var(--tinta),-0.0px -2.6px 0 var(--tinta),1.0px -2.4px 0 var(--tinta),1.8px -1.8px 0 var(--tinta),2.4px -1.0px 0 var(--tinta)}
 .inicio{height:100%;display:flex;flex-direction:column;padding:calc(10px + var(--at)) 22px calc(18px + var(--ab));gap:13px}
 .inicio .topo{display:flex;justify-content:space-between}
@@ -152,7 +155,7 @@ canvas{position:absolute;inset:0;touch-action:none}
 .adesivos{position:absolute;right:14px;bottom:24px;width:112px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.adesivos svg{width:52px;height:52px}
 .palavra{display:flex;gap:5px;justify-content:center;margin:12px 0}.palavra span{width:38px;height:42px;border-radius:9px;background:var(--sol);border:3px solid var(--tinta);display:grid;place-items:center;font-size:27px;padding-top:2px;box-shadow:0 3px 0 rgba(27,42,91,.3)}.palavra span:nth-child(odd){transform:rotate(-4deg);background:var(--claro)}.palavra span.nao{background:none;border-style:dashed;color:transparent;box-shadow:none;opacity:.5}
 .nota{background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px 13px 8px;font-size:17px;margin:10px 0;box-shadow:0 3px 0 rgba(27,42,91,.2)}
-.abas{display:flex;gap:6px;padding:0 10px;position:relative;z-index:1}.abas button{flex:1;height:46px;border-radius:14px;border:3px solid var(--tinta);background:#fff;font-size:15px;line-height:1;padding:2px 1px 0}.abas button.on{background:var(--rosa);color:#fff}.abas.g button.on{background:var(--azul)}.abas.g button{font-size:19px}
+.abas{display:flex;gap:6px;padding:0 10px;position:relative;z-index:1}.abas button{flex:1;min-width:44px;height:46px;border-radius:14px;border:3px solid var(--tinta);background:#fff;font-size:15px;line-height:1;padding:2px 1px 0}.abas button.on{background:var(--rosa);color:#fff}.abas.g button.on{background:var(--azul)}.abas.g button{font-size:19px}
 .espelho{height:31vh;display:flex;justify-content:center;align-items:flex-end;position:relative}.espelho svg{height:100%;width:auto;filter:drop-shadow(0 0 2px #fff)}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:12px}
 .peca{background:#fff;border:3px solid var(--tinta);border-radius:16px;min-height:112px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;font-size:14px;line-height:1.05;text-align:center;box-shadow:0 4px 0 rgba(27,42,91,.22);position:relative}.peca svg{height:64px;width:auto;max-width:92px}.peca.on{background:var(--claro)}.peca.on:after{content:'';position:absolute;inset:-7px;border:4px solid var(--azul);border-radius:21px;pointer-events:none}.peca.nao{background:rgba(255,255,255,.45);border-style:dashed;box-shadow:none;color:#5D6A96}.peca.nao .q{height:64px;display:grid;place-items:center;font-size:36px}
@@ -195,7 +198,7 @@ canvas{position:absolute;inset:0;touch-action:none}
 <div id="app">
   <section id="jogo" class="tela">
     <canvas id="fundo"></canvas><canvas id="mesa" aria-label="Tabuleiro"></canvas>
-    <header id="barra"><div class="linha"><button id="b-voltar" class="redondo" aria-label="Voltar ao álbum"></button><div id="nome-fase"></div><button class="redondo b-som" aria-label="Som"></button></div><div id="objetivo"></div></header>
+    <header id="barra"><div class="linha"><button id="b-voltar" class="redondo" aria-label="Voltar ao álbum"></button><button id="b-visual" class="redondo rosto" data-a="visual" aria-label="Trocar o visual"></button><div id="nome-fase"></div><button class="redondo b-som" aria-label="Som"></button></div><div id="objetivo"></div></header>
     <div id="fala" hidden></div>
     <div id="mao" hidden></div>
     <div id="travou" hidden></div>
@@ -824,10 +827,11 @@ globalThis.NOVELA = {
   /* mãos: 0,0 é o pulso, apontando para cima */
   function mao(tipo, c, lado = 1, unha) {
     const cu = unha === 1 ? ESC2 : unha;
-    if (tipo === 'punho') { /* fechada: quatro nós dos dedos em cima, vincos entre eles e o polegar por cima */
-      const f = 'M-6.500 2C-9.500-1.500-10.200-6-9.900-12a2.500 3.300 0 0 1 4.900-1 2.500 3.300 0 0 1 4.900-.4 2.500 3.300 0 0 1 4.900.5 2.400 3.200 0 0 1 4.700 1.200C10-6 9.500-1.500 6.500 2 3 4-3 4-6.500 2z', d = 'M-7.500-1.200C-5-4.300-1.500-5.300 3-4.900';
-      return `<g transform="scale(${lado} 1)" stroke-linecap="round">${P(f, c, 6.6)}${F(f, c)}${F('M7.500-13.600c2 1 2 2 2 3.600C9.700-5 9.300-1.300 6.500 2 4.600 3 2.500 3.500.5 3.500 6-1 7.500-7 7.500-13.600z', escura(c), .55)}${L('M-5-12.500l.2 4.500M-.1-12.900v4.400M4.800-12.400l-.2 4.400', T, 1.900)}${L(d, T, 8.600)}${L(d, c, 4.800)}${unha ? E(2.900, -4.900, 1.700, 1.400, cu) : ''}</g>`;
+    if (tipo === 'punho') { /* costas da mão: nós dos dedos em cima e o polegar ao lado, do lado de dentro do corpo; nunca por cima dos dedos */
+      const f = 'M-6.500 2C-9.500-1.500-10.200-6-9.900-12a2.500 3.300 0 0 1 4.900-1 2.500 3.300 0 0 1 4.900-.4 2.500 3.300 0 0 1 4.900.5 2.400 3.200 0 0 1 4.700 1.200C10-6 9.500-1.500 6.500 2 3 4-3 4-6.500 2z', d = 'M-8.500-1.500C-11.500-3.500-12.800-6-12.300-9.500';
+      return `<g transform="scale(${lado} 1)" stroke-linecap="round">${L(d, T, 11)}${P(f, c, 6.6)}${L(d, c, 4.900)}${unha ? E(-12.300, -9.300, 1.300, 1.700, cu) : ''}${F(f, c)}${F('M7.500-13.600c2 1 2 2 2 3.600C9.700-5 9.300-1.300 6.500 2 4.600 3 2.500 3.500.5 3.500 6-1 7.500-7 7.500-13.600z', escura(c), .55)}${L('M-5-12.900l.1 3.400M-.1-13.200v3.600M4.800-12.700l-.1 3.400', T, 1.900)}</g>`;
     }
+    if (tipo !== 'aberta') { lado = -lado; unha = 0; } /* paz e aponta: palma para a frente, polegar vem do lado do rosto e não se vê unha */
     const pontas = unha ? { aberta: [[-8, -20], [-2, -24], [5, -22], [11, -15]], paz: [[-8, -25], [7, -25]], aponta: [[-6, -25.5]], punho: [] }[tipo].map(([x, y]) => O(x, y + .3, 2.1, cu)).join('') : '';
     const dedo = { aberta: 'M-5-11L-8-20M-1-13L-2-24M4-12L5-22M7-8L11-15', paz: 'M-3-12L-8-25M3-12L7-25', aponta: 'M-5.200-10L-6-25.500', punho: '' }[tipo], pol = tipo === 'aberta' ? 'M-6-4L-14-9' : 'M-6.600-3.600C-4-3-1-2.200 3.600-2.200';
     const palma = 'M-7 1c-3-6-3-11 0-14 4-3 10-3 14 0 3 4 3 9 0 14-4 3-10 3-14 0z', t = (k, co) => (dedo ? L(dedo, co, 5.4 + k) : '');
@@ -1820,17 +1824,20 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   const cartao = (h, cls = '') => { const c = $('#cartao'); c.className = cls; c.innerHTML = h + `<div class="som-cartao">${somBt()}</div>`; c.hidden = false; };
   const larguinho = () => matchMedia('(max-height:640px)').matches;
   const somBt = () => `<button class="redondo b-som" data-a="som" aria-label="${d().opc.mudo ? 'Ligar' : 'Desligar'} o som">${d().opc.mudo ? IC.mudo : IC.som}</button>`;
+  /* o rosto dela é o atalho para o visual: aparece na fase, na vitória, na derrota e no álbum */
+  const rostoBt = () => `<button class="redondo rosto" data-a="visual" aria-label="Trocar o visual">${G.laricaRosto(d().visual)}</button>`;
+  const visualCartao = () => `<button class="visual-cartao" data-a="visual"><span class="redondo rosto">${G.laricaRosto(d().visual)}</span><b>Visual</b></button>`;
   const hora = (cap, k = 7) => k > 3 && d().votos[cap + 'a'] !== undefined ? X.votos[cap][0][1 + d().votos[cap + 'a']][1] : 0;
   const cenaFundo = (cap, k) => `<div class="cena">${CENAS.cena(cap, hora(cap, k))}</div>`;
   const cab = (t, volta = 'inicio', dir = somBt()) => `<div class="cab"><button class="redondo" data-a="${volta}" aria-label="Voltar">${IC.volta}</button><h1>${t}</h1>${dir}</div>`;
 
   function inicio() {
-    const s = d(), at = Math.min(s.atual, 47), cap = Math.floor(at / 8), k = at % 8, nova = !s.feitas.some(x => x) && !s.meio, fim = s.feitas.every(x => x);
+    de = 'inicio'; const s = d(), at = Math.min(s.atual, 47), cap = Math.floor(at / 8), k = at % 8, nova = !s.feitas.some(x => x) && !s.meio, fim = s.feitas.every(x => x);
     const logo = `<svg viewBox="0 0 340 178" role="img" aria-label="Mala de Última Hora"><g text-anchor="middle" font-family="'Album da Praia'" stroke-linejoin="round" transform="rotate(-4 170 90)">` +
       [['Mala de', 170, 62, 62, '#fff'], ['Última Hora', 170, 136, 64, '#FFC61A']].map(([t, x, y, z, c]) => `<text x="${x}" y="${y + 6}" font-size="${z}" stroke="rgba(27,42,91,.35)" stroke-width="24" fill="none">${t}</text><text x="${x}" y="${y}" font-size="${z}" stroke="#fff" stroke-width="25" fill="none">${t}</text><text x="${x}" y="${y}" font-size="${z}" stroke="#1B2A5B" stroke-width="16" fill="${c}" paint-order="stroke">${t}</text>`).join('') +
       `</g><g transform="translate(236 150) rotate(-3)"><rect x="-50" y="-15" width="124" height="29" fill="#FF4F8B" stroke="#1B2A5B" stroke-width="3"/><text x="12" y="7" text-anchor="middle" font-size="19" fill="#fff" font-family="'Album da Praia'">pra Lariça</text></g></svg>`;
     tela(cenaFundo(cap, k) + `<div class="inicio"><div class="topo"><button class="redondo" data-a="opcoes" aria-label="Opções">${IC.opc}</button>${somBt()}</div><div class="logo">${logo}</div>` +
-      `<div class="gente"><div class="l">${G.larica(s.visual, 'parada', 'feliz')}</div><div class="m">${G.mary('feliz')}</div></div>` +
+      `<div class="gente"><div class="l" ${nova ? '' : 'data-a="visual"'}>${G.larica(s.visual, 'parada', 'feliz')}</div><div class="m">${G.mary('feliz')}</div></div>` +
       `<button class="btn go" data-a="continuar">${nova ? 'Jogar' : fim && !s.meio ? 'Só mais uma' : 'Continuar'}${nova ? '' : `<small>${s.meio && s.meio.rede ? 'modo sem fim, de onde parou' : fim && !s.meio ? 'modo sem fim' : X.caps[cap].fases[k]}</small>`}</button>` +
       (nova ? '' : `<div class="dupla"><button class="btn menor papel" data-a="album">Álbum</button><button class="btn menor papel" data-a="colecao">Coleção</button></div>`) +
       (s.feitas.slice(0, 8).every(x => x) && !fim ? `<button class="btn menor sol" data-a="rede">Modo sem fim<small>fases sorteadas que valem comidinha</small></button>` : '') + '</div>');
@@ -1841,9 +1848,9 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     return `<div class="nota conta fig"><div class="fig-l">${G.larica({ ...d().visual, ...Object.fromEntries(f.map(p => [p.g, p.n])) }, 'parada', 'feliz')}</div><span style="flex:1"><b>Figurino da cena</b>${f.map(p => p.nome + (p.tenho ? '' : ' (ainda não tem)')).join(' + ')}<br><span class="bolas">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span> ${n > 2 ? 'O Diretor amou!' : 'Vença assim e ganhe lanche'}</span>${todos && !on && n < 3 ? `<button class="btn menor papel" data-a="figurino" data-n="${cap}">Vestir</button>` : ''}</div>`;
   }
   function album(cap) {
-    const s = d(), at = s.atual; cap = cap ?? Math.min(5, Math.floor(Math.min(at, 47) / 8));
+    const s = d(), at = s.atual; capAlbum = cap = cap ?? Math.min(5, Math.floor(Math.min(at, 47) / 8));
     const c = X.caps[cap], selo = (nome, k) => { const n = cap * 8 + k, ok = s.feitas[n], vez = n === at && !ok, abre = ok || n <= at; return `<button class="selo ${ok ? 'feita' : vez ? 'vez' : 'longe'}" ${abre ? `data-a="fase" data-n="${n}"` : 'data-a="longe"'}><i>${ok ? premio(cap, k).arte : k + 1}</i><span>${nome}</span>${ok ? `<b class="co">${s.selos[n] ? seloArte(30) : '<em></em>'}</b>` : ''}</button>`; }, qs = quantos(cap);
-    tela(`<div class="fundo-papel" style="position:absolute;inset:0">${cab('Álbum')}<div class="rolagem" style="top:calc(62px + var(--at))">` +
+    tela(`<div class="fundo-papel" style="position:absolute;inset:0">${cab('Álbum', 'inicio', (s.feitas.some(x => x) ? rostoBt() : '') + somBt())}<div class="rolagem" style="top:calc(62px + var(--at))">` +
       `<div class="capa ${qs === 8 ? 'ouro' : ''}">${CENAS.cena(cap, hora(cap)).replace('preserveAspectRatio="xMidYMid slice"', '')}<b>${cap + 1}. ${c.nome}</b></div><div class="selos">${c.fases.map(selo).join('')}</div>` +
       `<div class="nota conta">${seloArte(38)}<span><b>Selos da Planilha: ${qs} de 8</b>${errosLivres(cap) ? 'Erros de gravação liberados!' : 'Vença sem Improvisa! e ela carimba. Cinco selos soltam os erros de gravação.'}${selosTodos() < DEZ ? ` Dez no álbum todo dão uma tatuagem (tem ${selosTodos()}).` : ''}</span></div>` +
       quadroFig(cap) +
@@ -1865,9 +1872,11 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
 
   /* as casas amarelas das seis cruzadas extras, em ordem, são um recado da Mary */
   function recado() { const f = CRUZADAS.slice(6).map((q, i) => d().cruz[6 + i] ? q.s : ''); return `<div class="nota" style="grid-column:1/-1;text-align:center"><b style="font-weight:400;color:var(--azul2)">Recado da Mary</b><div class="recado">${f.map((w, i) => w ? `<span>${w}</span>` : `<span class="nao">${'·'.repeat(CRUZADAS[6 + i].s.length)}</span>`).join(' ')}</div>${f.every(x => x) ? '' : '<small>Cada Cruzada 2 revela uma palavra</small>'}</div>`; }
-  let ab = 'roupa';
-  function colecao(q) {
-    ab = q || ab; const s = d(), v = s.visual, vis = ['cabelo', 'roupa', 'acessorio', 'tattoos', 'pele'].includes(ab);
+  /* de: por onde ela entrou, para a seta voltar para lá. No meio da fase só dá para mexer no visual: livro novo vale a partir da próxima */
+  let ab = 'roupa', de = 'inicio', capAlbum = 0;
+  const VIS = ['cabelo', 'roupa', 'acessorio', 'tattoos', 'pele'];
+  function colecao(q, onde) {
+    if (onde) { de = onde; if (!VIS.includes(ab)) ab = 'roupa'; } ab = q || ab; const s = d(), naFase = de === 'jogo', v = s.visual, vis = VIS.includes(ab);
     const trancada = (cap, k) => `<div class="peca nao"><span class="q">?</span>${X.caps[cap].curto}, fase ${k + 1}</div>`;
     const bt = (g, n, nome, arte, on) => `<button class="peca ${on ? 'on' : ''}" data-a="vestir" data-g="${g}" data-n="${n}">${arte}<span>${nome}</span></button>`;
     let g = '';
@@ -1878,10 +1887,10 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     else if (ab === 'comidas') g = X.comidas.map((o, n) => tem(n >> 1, n % 2 ? 4 : 0) ? `<div class="peca lan ${s.lanches[n] ? '' : 'zerado'}"><b class="qt">×${s.lanches[n]}</b>${comida(n, 60)}<span>${o[0]}<small>+1 ${X.ajuda[X.lanche[n]]}</small></span></div>` : trancada(n >> 1, n % 2 ? 4 : 0)).join('');
     else if (ab === 'livros') g = X.livros.map((o, n) => tem(n, 7) ? `<button class="peca larga ${s.livro === n ? 'on' : ''}" data-a="bolsa" data-n="${n}">${livro(n, 60)}<span>${o[0]}<small>${o[1]}</small><small class="pod">${s.livro === n ? 'Na bolsa: ' : ''}${X.poder[n]}</small></span></button>` : `<div class="peca larga nao"><span>${X.caps[n].curto}, fase 8</span></div>`).join('');
     else g = X.caps.map((c, n) => `<div style="grid-column:1/-1"><div class="palavra">${[...c.palavra].map(l => `<span class="${tem(n, 2) ? '' : 'nao'}">${l}</span>`).join('')}</div></div>`).join('') + recado();
-    const top = vis ? 'calc(62px + var(--at) + 31vh + 114px)' : 'calc(62px + var(--at) + 112px)';
-    tela(`${cenaFundo(Math.min(5, Math.floor(s.atual / 8)), 7)}${cab('Coleção')}` + (vis ? `<div class="espelho">${G.larica(v, 'parada', 'feliz')}${`<div style="height:46%">${G.mary('sentada')}</div>`}</div>` : '') +
-      `<div class="fundo-papel" style="position:absolute;left:0;right:0;bottom:0;top:${vis ? 'calc(62px + var(--at) + 31vh)' : 'calc(62px + var(--at))'};border-top:3px solid var(--tinta);padding-top:9px"><div class="abas g"><button data-a="colecao" data-q="roupa" class="${vis ? 'on' : ''}">Visual</button><button data-a="colecao" data-q="comidas" class="${vis ? '' : 'on'}">Guardados</button></div>` +
-      `<div class="abas" style="margin-top:7px">${(vis ? [['cabelo', 'Cabelo'], ['roupa', 'Roupa'], ['acessorio', 'Acessório'], ['tattoos', 'Tattoo'], ['pele', 'Tom']] : [['comidas', 'Comidinhas'], ['livros', 'Estante'], ['palavras', 'Palavras']]).map(([k, n]) => `<button data-a="colecao" data-q="${k}" class="${ab === k ? 'on' : ''}" style="${n.length > 8 && vis ? 'flex:1.350' : ''}">${n}</button>`).join('')}</div></div>` +
+    const top = vis ? `calc(62px + var(--at) + 31vh + ${naFase ? 62 : 114}px)` : 'calc(62px + var(--at) + 112px)';
+    tela(`${cenaFundo(Math.min(5, Math.floor(s.atual / 8)), 7)}${cab(naFase ? 'Visual' : 'Coleção', de === 'inicio' ? 'inicio' : 'voltar')}` + (vis ? `<div class="espelho">${G.larica(v, 'parada', 'feliz')}${`<div style="height:46%">${G.mary('sentada')}</div>`}</div>` : '') +
+      `<div class="fundo-papel" style="position:absolute;left:0;right:0;bottom:0;top:${vis ? 'calc(62px + var(--at) + 31vh)' : 'calc(62px + var(--at))'};border-top:3px solid var(--tinta);padding-top:9px">${naFase ? '' : `<div class="abas g"><button data-a="colecao" data-q="roupa" class="${vis ? 'on' : ''}">Visual</button><button data-a="colecao" data-q="comidas" class="${vis ? '' : 'on'}">Guardados</button></div>`}` +
+      `<div class="abas" style="margin-top:${naFase ? 0 : 7}px">${(vis ? [['cabelo', 'Cabelo'], ['roupa', 'Roupa'], ['acessorio', 'Acessório'], ['tattoos', 'Tattoo'], ['pele', 'Tom']] : [['comidas', 'Comidinhas'], ['livros', 'Estante'], ['palavras', 'Palavras']]).map(([k, n]) => `<button data-a="colecao" data-q="${k}" class="${ab === k ? 'on' : ''}" style="${n.length > 8 && vis ? 'flex:1.350' : ''}">${n}</button>`).join('')}</div></div>` +
       `<div class="rolagem" style="top:${top}">${ab === 'comidas' ? '<div class="nota dica-g">Na fase, faltou ajuda? Toque no botão que acabou e abra a lancheira. Um lanche por partida.</div>' : ab === 'livros' ? '<div class="nota dica-g">Leve um livro na bolsa: ele ajuda em toda fase. Toque para trocar.</div>' : ''}<div class="grade">${g}</div></div>`);
   }
 
@@ -1894,7 +1903,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
 
   function vitoria(cap, k, inedita, rede, selo, lanche) {
     const v = d().visual, p = !rede && premio(cap, k);
-    cartao(cenaFundo(cap, k) + (selo ? `<div class="carimbo">${seloArte(84)}<span>Sem improvisar</span></div>` : '') + `<div class="titulao topo-t">${X.vitoria[(cap * 8 + k + (rede ? d().redes : 0)) % X.vitoria.length]}</div><div class="danca"><div class="l">${G.larica(v, 'danca', 'rindo')}</div><div class="m">${G.mary('danca')}</div></div>` +
+    cartao(cenaFundo(cap, k) + (selo ? `<div class="carimbo">${seloArte(84)}<span>Sem improvisar</span></div>` : '') + visualCartao() + `<div class="titulao topo-t">${X.vitoria[(cap * 8 + k + (rede ? d().redes : 0)) % X.vitoria.length]}</div><div class="danca"><div class="l">${G.larica(v, 'danca', 'rindo')}</div><div class="m">${G.mary('danca')}</div></div>` +
       /* fase repetida não mostra o prêmio de novo: ele já foi entregue na primeira vitória */
       (p && !inedita ? `<div class="papel repetida"><b>Fase repetida</b>${d().selos[cap * 8 + k] ? 'O prêmio daqui já está na Coleção.' : 'O prêmio já é seu. Falta o selo: vença sem Improvisa!'}</div>` : '') +
       (p && inedita ? `<div class="papel premio"><span class="fita">Ganhou!</span><div class="ic"><div class="cor">${A.coracao(104)}</div><div class="obj2">${p.arte}</div></div><div style="flex:1"><small>${p.tipo}</small><b>${p.nome}</b></div>${p.usar ? `<button class="btn menor sol" style="width:92px;padding:3px 4px 0" data-a="usar" data-g="${p.usar[0]}" data-n="${p.usar[1]}">${usando(p.usar) ? 'Usando' : 'Usar'}</button>` : ''}</div>` : '') +
@@ -1942,7 +1951,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     return `<b>Lancheira</b>Um lanche por partida.<div class="lanches">${l.map(([q, n]) => `<button data-a="comer" data-n="${n}">${comida(n, 40)}<span>+${d().livro === 3 ? 2 : 1} ${X.ajuda[X.lanche[n]]}</span><i>×${q}</i></button>`).join('')}</div><div class="par"><button class="btn menor papel" data-a="fecharlanche">Agora não</button></div>`;
   }
   function derrota(cap, k, faltam, consolo, mais, rede) {
-    cartao(cenaFundo(cap, k) + `<div class="titulao topo-t">${X.derrota[(cap + k + consolo) % X.derrota.length]}</div><div class="danca triste"><div class="l">${G.larica(d().visual, 'pensa', 'ops')}</div><div class="m">${G.mary('pidona')}</div></div>` +
+    cartao(cenaFundo(cap, k) + (d().feitas.some(x => x) ? visualCartao() : '') + `<div class="titulao topo-t">${X.derrota[(cap + k + consolo) % X.derrota.length]}</div><div class="danca triste"><div class="l">${G.larica(d().visual, 'pensa', 'ops')}</div><div class="m">${G.mary('pidona')}</div></div>` +
       `<div class="papel perdeu"><b>${faltam === 1 ? 'Faltou 1 mala' : `Faltaram ${faltam} malas`}</b><span>${mais ? 'Mary trouxe um Improvisa! a mais.' : X.consolo[(cap * 8 + k + consolo) % X.consolo.length]}</span></div><button class="btn" data-a="denovo">De novo</button><button class="btn menor papel" style="margin-top:16px" data-a="${rede ? 'inicio' : 'album'}">${rede ? 'Sair' : 'Álbum'}</button>`, 'perdeu-c');
   }
   /* palavras cruzadas: a grade e as teclas ficam em cruzada.js */
@@ -1969,7 +1978,9 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     cartao(`<div class="cena" style="background:#33406F"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><path d="M0 0h390v844H0z" fill="#6529BD"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 46 - 10} 0q14 420 0 844h22q14-420 0-844z" fill="#4E1F96"/>`).join('')}<ellipse cx="195" cy="700" rx="240" ry="90" fill="#FF4F8B" stroke="#1B2A5B" stroke-width="4"/></svg></div><div class="rec"><b>REC</b><span>Confessionário</span></div>` +
       `<div class="meio"><div style="display:flex;justify-content:center;animation:pula .4s">${quem === 'larica' ? busto(d().visual, 210) : G.amigo(quem, 210)}</div><div class="papel" style="font-size:23px;text-align:center;margin-top:-6px"><span class="fita">${nome}</span><div style="padding-top:8px">${txt}</div></div></div><button class="btn" data-a="segue">Próxima</button>`);
   }
-  globalThis.TELAS = { IC, cena, passo, viu, pagina, enfim, derrota, lancheira, cruz, cruzFim, figurino, noFigurino, totalLanches, quantos, errosLivres, inicio, album, dump, colecao, opcoes, vitoria, novela, placa, voto, apurar, confissao, premio, hora, calmo, usando, fecharCartao() { $('#cartao').hidden = true; $('#cartao').innerHTML = ''; }, fecharTela() { $('#tela').hidden = true; $('#tela').innerHTML = ''; } };
+  globalThis.TELAS = { capAlbum: () => capAlbum,
+    /* voltou do visual: o que ficou esperando na tela aparece já com a roupa nova */
+    vestida() { const v = d().visual, q = document.querySelector('.danca .l'); if (q) q.innerHTML = q.parentNode.classList.contains('triste') ? G.larica(v, 'pensa', 'ops') : G.larica(v, 'danca', 'rindo'); document.querySelectorAll('.rosto').forEach(b => b.innerHTML = G.laricaRosto(v)); document.querySelectorAll('#cartao [data-a=usar]').forEach(b => b.textContent = usando([b.dataset.g, +b.dataset.n]) ? 'Usando' : 'Usar'); }, IC, cena, passo, viu, pagina, enfim, derrota, lancheira, cruz, cruzFim, figurino, noFigurino, totalLanches, quantos, errosLivres, inicio, album, dump, colecao, opcoes, vitoria, novela, placa, voto, apurar, confissao, premio, hora, calmo, usando, fecharCartao() { $('#cartao').hidden = true; $('#cartao').innerHTML = ''; }, fecharTela() { $('#tela').hidden = true; $('#tela').innerHTML = ''; } };
 })();
 </script>
 <script>
@@ -2024,7 +2035,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     n = num; rede = op.rede || null; fila = []; fimPend = null; const cap = Math.floor(n / 8), k = n % 8, f = rede ? variar(n, rede.s, rede.x) : FASES[cap][k];
     const dig = S.digital(f), m = S.d.meio, volta = m && m.dig === dig && !op.novo ? m : null, id = `${cap + 1}-${k + 1}`;
     T.fecharTela(); T.fecharCartao(); $('#travou').hidden = true; calar(); $('#mao').hidden = true; $('#b-improvisa').classList.remove('chama'); $('#objetivo').dataset.h = '';
-    $('#nome-fase').textContent = rede ? 'Modo sem fim' : X.caps[cap].fases[k]; $('#jogo').hidden = false;
+    $('#b-visual').hidden = !S.d.feitas.some(x => x); T.vestida(); $('#nome-fase').textContent = rede ? 'Modo sem fim' : X.caps[cap].fases[k]; $('#nome-fase').classList.toggle('longo', $('#nome-fase').textContent.length > 24); $('#jogo').hidden = false;
     inedita = seloNovo = false; if (!rede) quedaRede = 0;
     /* 1 Improvisa!, 2 desfazer, 1 faro: as faixas de receitas.mjs contam com isso. A Mary traz improviso a mais na 4ª e na 6ª derrota; a cruzada da história dá um para a fase seguinte. */
     const quedas = rede ? quedaRede : S.d.quedas[n] || 0, mais = quedas > 5 ? 2 : quedas > 3 ? 1 : 0, extra = S.d.livro === 5 ? 1 : 0; aj = volta && volta.aj ? { lan: 1, ...volta.aj } : { imp: 1 + Math.max(mais, S.d.livro === 2 && quedas ? 1 : 0) + extra + (!rede && S.d.bonus === n ? 1 : 0), des: 2 + (S.d.livro === 0 ? 1 : extra), faro: 1 + (S.d.livro === 4 ? 2 : extra), lan: 1, usou: 0 }; lancheNovo = null; ajudas();
@@ -2102,7 +2113,18 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     const [i, x] = l[Math.floor(Math.random() * l.length)]; jogar(i, { rede: { s: Math.abs((Date.now() ^ Math.random() * 1e9) | 0), x }, novo: true });
   }
   function sair() { if (TAB.ativo()) guardar(); TAB.fechar(); $('#jogo').hidden = true; clearTimeout(travaT); calar(); }
-  function irInicio() { sair(); T.inicio(); musicaDe(Math.min(5, Math.floor(S.d.atual / 8))); }
+  function irInicio() { sair(); volta = null; T.inicio(); musicaDe(Math.min(5, Math.floor(S.d.atual / 8))); }
+
+  /* visual a um toque: a Coleção abre por cima e a seta devolve a mesma tela, com a fase ou a festa como estavam */
+  let volta = null;
+  function visual() {
+    const c = $('#cartao'), festa = !c.hidden, naFase = !festa && TAB.ativo(); if (naFase && M.acabou(TAB.fase(), TAB.estado())) return;
+    if (festa) { const nos = [...c.childNodes], cl = c.className; volta = () => { T.fecharTela(); c.className = cl; c.replaceChildren(...nos); c.hidden = false; T.vestida(); icones(); }; }
+    else if (naFase) volta = () => { T.fecharTela(); T.vestida(); icones(); };
+    else if ($('#tela .selos')) { const a = T.capAlbum(); volta = () => T.album(a); }
+    else volta = null;
+    T.colecao(null, festa ? 'festa' : naFase ? 'jogo' : volta ? 'album' : 'inicio');
+  }
 
   /* --- Botões ------------------------------------------------------------- */
   const ACOES = {
@@ -2118,6 +2140,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
         if (pend.length) { n = c * 8 + 7; T.fecharTela(); fila = pend; fimPend = () => ACOES.continuar(); return segue(); }
       }
        if (!m && q && q.naFila) { n = q.id * 8 + 2; T.fecharTela(); fimPend = () => jogar(S.d.atual); return cruzar(q.id, true); } if (m && m.rede) return jogar(m.n, { rede: m.rede }); if (m) return jogar(m.n); S.d.atual > 47 ? sortearRede() : jogar(S.d.atual); },
+    visual, voltar() { const v = volta; volta = null; v ? v() : irInicio(); },
     album: b => { sair(); T.album(b.dataset.n === undefined ? undefined : +b.dataset.n); }, colecao: b => T.colecao(b.dataset.q), opcoes: b => T.opcoes(b.dataset.n), rede: sortearRede,
     fase: b => jogar(+b.dataset.n), longe() { SOM.toca('nao'); }, dump: b => T.dump(+b.dataset.n), proxima: segue, segue,
     fala() { if (!T.passo()) ACOES.pular(); }, pular() { T.viu(); segue(); }, enfim() { S.d.vistos.pg = 1; S.gravar(); T.enfim(); SOM.toca('premio'); setTimeout(() => SOM.toca('latido'), 300); },
@@ -2163,7 +2186,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   document.addEventListener('visibilitychange', () => { if (document.hidden) { guardar(); SOM.dormir(); } else if (SOM.estado().ctx) SOM.acordar(); });
   addEventListener('pagehide', guardar);
   /* botão voltar do Android: volta para a tela inicial em vez de sair no susto */
-  try { history.replaceState({ t: 0 }, ''); history.pushState({ t: 1 }, ''); addEventListener('popstate', () => { if (!$('#tela').querySelector('.inicio')) { irInicio(); history.pushState({ t: 1 }, ''); } else history.back(); }); } catch {}
+  try { history.replaceState({ t: 0 }, ''); history.pushState({ t: 1 }, ''); addEventListener('popstate', () => { if (volta) { ACOES.voltar(); history.pushState({ t: 1 }, ''); } else if (!$('#tela').querySelector('.inicio')) { irInicio(); history.pushState({ t: 1 }, ''); } else history.back(); }); } catch {}
 
   TAB.montar($('#mesa'), $('#fundo')); aplicarCalmo(); $('#jogo').hidden = true;
   document.fonts.load("20px 'Album da Praia'").finally(() => { T.inicio(); icones(); quero(); document.documentElement.dataset.pronto = Math.round(performance.now()); });
