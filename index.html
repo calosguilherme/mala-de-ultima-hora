@@ -638,7 +638,7 @@ globalThis.TXT = {
   poder: ['+1 desfazer por partida', 'Mostra uma cor a mais na fila', 'Perdeu? Volta com +1 Improvisa!', 'Cada lanche vale por dois', '+2 faros da Mary por partida', '+1 em cada ajuda'],
   /* figurino que o Diretor pede em cada capítulo; vencer vestida assim rende lanche (3 por capítulo) */
   figurino: [[['roupa', 1]], [['roupa', 2], ['cabelo', 1]], [['roupa', 3], ['cabelo', 2]], [['roupa', 4], ['cabelo', 3]], [['roupa', 5], ['acessorio', 2]], [['roupa', 6], ['acessorio', 3]]],
-  /* tela A turma: [quem, cor do fundo, pista, frase]. A pista fala do desenho; quem é na vida real, ela descobre */
+  /* tela A turma: [quem, cor do fundo, pista, frase]. A pista fala do desenho */
   semelhanca: 'Qualquer semelhança é de propósito.',
   turma: [['planilha', '#CFC6F5', 'Óculos, cachos e cara de séria. A ironia vem de brinde.', 'Nossa. Que surpresa.'], ['fole', '#A9E8C6', 'Camisa rosa, sanfona no peito e um olho sempre no relógio.', 'Era às sete. São sete e dois!'],
     ['torta', '#FFB9D2', 'Vestido amarelo. Pra ela, todo mundo é criança. Até você.', 'Já comeu? Leva um casaquinho.'], ['diretor', '#FFD08A', 'Cachinhos, barba e cabeça nas nuvens. Menos com você.', 'Oi? Estava gravando?'],
@@ -950,7 +950,7 @@ globalThis.NOVELA = {
   const LISTRA = 'M82 198h56l11 42c-26 8-52 8-78 0z';
   /* {tras: atrás das pernas, baixo: saia/short, cima, manga: [cor, longa], perna: cor da calça, pe(pele)} */
   /* O cabelo azul já é a cor forte. Roupa: preto, branco, creme, jeans ou cinza, com no máximo UMA cor discreta.
-     Exceção: a saia de crochê, o xadrez e o vestido do reencontro são looks reais dela. Não mexer nas cores. */
+     Exceção: a saia de crochê, o xadrez e o vestido do reencontro têm paleta fixa. Não mexer nas cores. */
   const CREME = '#FBF4E6', CARAMELO = '#C98B4C', JEANS = '#46567F';
   const ROUPAS = [
     ['Camiseta e saia de rolê', { baixo: S(SAIA, PRETO, -5, -4) + L('M96 206l-7 36M110 207v38M124 206l7 36', '#6A76B4', 2.8) + S('M82 195h56l1 8H81z', '#22274C', 0, 0, 3), cima: S(CROPE, PRETA, -5, -4, 4, '#14141F') + L('M97 153c6 6 20 6 26 0', '#4A4C68', 2.4) + G(110, 181, E(0, 4, 7.500, 6, '#3FA3FF') + O(-8, -3, 3.100, '#3FA3FF') + O(-3, -8, 3.300, '#3FA3FF') + O(3.500, -8, 3.300, '#3FA3FF') + O(8.500, -3, 3.100, '#3FA3FF')), manga: [PRETA], pe: () => CANO(PRETO) }],
