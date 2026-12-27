@@ -203,6 +203,21 @@ canvas{position:absolute;inset:0;touch-action:none}
 .premio.mi{flex-wrap:wrap;row-gap:0}.premio.mi p{flex:1 0 100%;margin:0;text-align:center;font-size:17px;line-height:1.1;color:#33406F}#fala,#fala small{text-wrap:balance}
 @media (max-width:345px){.selo{font-size:14px;gap:5px;padding-right:4px}.selo i{width:36px;height:36px}.selo i svg{width:35px;height:35px}}
 .premio.mi>div{min-width:0}
+
+/* a turma: retrato grande, pista e as carinhas embaixo, tudo numa tela só */
+.dupla.tres{gap:9px}.dupla.tres .btn{font-size:18px;padding-left:2px;padding-right:2px}
+.turma{position:absolute;inset:0;display:flex;flex-direction:column;padding-bottom:calc(14px + var(--ab))}
+.semelhanca{text-align:center;font-size:17px;color:#4A5A92;margin:0 10px 8px}
+.retrato{flex:1;min-height:0;margin:0 14px;position:relative;border:3.5px solid var(--tinta);border-radius:22px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.34) 0 10deg,transparent 10deg 20deg),var(--c);box-shadow:0 5px 0 rgba(27,42,91,.25)}
+.retrato .quem{position:absolute;inset:12px 0 -4px;display:flex;align-items:flex-end;justify-content:center}.retrato .quem:active{transform:none}
+.retrato .quem svg{height:100%;width:100%;animation:pula .35s;transform-origin:50% 100%;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1.5px #fff)}
+.retrato .ant,.retrato .prox{position:absolute;top:10px}.retrato .ant{left:10px}.retrato .prox{right:10px}.retrato .prox svg{transform:scaleX(-1)}
+.dica-t{margin:22px 14px 12px;padding:18px 14px 10px;text-align:center;flex:none}.dica-t p{font-size:19px;line-height:1.15;min-height:44px;display:grid;place-items:center}.dica-t small{display:block;font-size:16px;color:var(--azul2);margin-top:4px}
+.caras{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 14px;flex:none}
+.caras button{height:52px;border-radius:14px;border:3px solid var(--tinta);background:var(--c);overflow:hidden;display:grid;place-items:center}.caras button.on{outline:3.5px solid var(--rosa);outline-offset:1px}.caras svg{width:48px;height:48px}
+@media (max-height:640px){.semelhanca{margin-bottom:5px;font-size:15px}.dica-t{margin:19px 14px 9px;padding:14px 12px 7px}.dica-t p{font-size:17px;min-height:40px}.dica-t small{font-size:15px;margin-top:2px}.caras{gap:6px}.caras button{height:46px}.caras svg{width:42px;height:42px}}
+/* a Crochê não fica parada */
+.danca-a svg{animation:remexe .84s infinite ease-in-out!important;transform-origin:50% 100%}@keyframes remexe{0%,100%{transform:rotate(-4deg) scale(1.07)}25%,75%{transform:translateY(-6px) scale(1.07)}50%{transform:rotate(4deg) scale(1.07)}}
 </style>
 </head>
 <body>
@@ -603,18 +618,18 @@ globalThis.TXT = {
   votos: [
     [['Que horas são nessa praia?', ['Pôr do sol', 1], ['Lua cheia', 2]], ['O que vai na mala?', ['Três biquínis e fé', 0], ['Um casaco, vai que', 0]]],
     [['A feira continua…', ['No fim da tarde', 1], ['Noite adentro', 2]], ['Só dá pra levar um:', ['O romance de chorar', 0], ['O gibi de rir', 0]]],
-    [['O bloco sai quando?', ['Já, com sol na cara', 0], ['No pôr do sol', 1]], ['Quem puxa a dança?', ['Seu Fole, claro', 0], ['Mary, em duas patas', 0]]],
+    [['O bloco sai quando?', ['Já, com sol na cara', 0], ['No pôr do sol', 1]], ['Quem puxa a dança?', ['Crochê, por vídeo', 0], ['Mary, em duas patas', 0]]],
     [['Passeio no lago:', ['Tarde cor-de-rosa', 1], ['Noite estrelada', 2]], ['Esquentar com:', ['Chocolate quente', 0], ['Abraço coletivo', 0]]],
     [['Rolê de comida:', ['Fim de tarde', 1], ['Neon ligado', 2]], ['A saideira é:', ['Mais um sorvete', 0], ['Café com torta', 0]]],
     [['O reencontro é…', ['No pôr do sol', 1], ['De luzinha acesa', 2]], ['Quem conta a história?', ['Todo mundo junto', 0], ['Mary, em latidos', 0]]]],
-  quemVotou: ['Mary votou com as quatro patas.', 'Dona Torta pediu recontagem. Deu igual.', 'Planilha já tinha uma aba pra isso.', 'Seu Fole votou cantando.', 'O Diretor fingiu surpresa.', 'Unanimidade. Teve até abraço.'],
+  quemVotou: ['Mary votou com as quatro patas.', 'Dona Torta só contou depois que todo mundo sentou.', 'Planilha já tinha uma aba pra isso.', 'Seu Fole votou antes da hora.', 'O Diretor perguntou: era pra votar?', 'Unanimidade. Teve até abraço.'],
   confissoes: [
     [['planilha', 'Eu separei a roupa por dia, por cor e por clima. Ela separou por… fé.'], ['mary', 'Au. (Tradução: não sei de página nenhuma.)']],
-    [['torta', 'Vim só dar uma olhadinha. Comprei onze.'], ['diretor', 'Ninguém reparou na pata carimbada? Ninguém? Corta.']],
-    [['fole', 'Dois pra lá, dois pra cá. O resto é edição.'], ['larica', 'Minha fantasia? Achei no carro. Metade é cortina.']],
+    [['torta', 'Vim só dar uma olhadinha. Comprei onze.'], ['diretor', 'Pata carimbada na capa? Não vi. Eu estava olhando uma nuvem.']],
+    [['fole', 'Dois pra lá, dois pra cá, e no tempo. Atraso eu não danço.'], ['larica', 'Minha fantasia? Achei no carro. Metade é cortina.']],
     [['planilha', 'Eu avisei do casaco. Está na linha 47.'], ['larica', 'Usei a canga como cachecol. Funcionou.']],
-    [['diretor', 'A testemunha se recusa a falar. E pediu outro petisco.'], ['torta', 'Comida se divide. Fofoca se multiplica.']],
-    [['fole', 'Sanfona e abraço: tem que abrir bem os braços.'], ['planilha', 'Não planejei nada hoje. Foi ótimo. Não contem.']]],
+    [['diretor', 'Interroguei a Mary. Quando vi, quem contou tudo fui eu.'], ['torta', 'Ninguém levanta sem limpar o prato. Vale pro Diretor também.']],
+    [['fole', 'Apressei todo mundo a viagem inteira. Era pra chegar logo aqui.'], ['planilha', 'Não planejei nada hoje. Foi ótimo. Não contem.']]],
   comidas: [['Água de coco', [0, 3]], ['Picolé de limão', 'picole'], ['Café com fofoca', [4, 0]], ['Torta da Dona Torta', [4, 2]], ['Milho na manteiga', 'milho'], ['Pastel de vento', 'pastel'], ['Chocolate quente', [3, 5]], ['Biscoito sorridente', [3, 2]], ['Ramen de respeito', [4, 5]], ['Smoothie roxo', [4, 4]], ['Sorvete da turma', [4, 1]], ['Panela de família', 'panela']],
   livros: [['Capitu: Eu Disse Que Não', 'A versão dela, enfim.'], ['O Fidalgo e o Ventilador', 'Quixote, edição verão.'], ['Versos Para Tropeçar', 'Drummond aprovaria. Ou não.'], ['A Gramática do Abraço', 'Verbo intransitivo.'], ['Gibi da Rua de Baixo', 'Turminha, coelho e confusão.'], ['A Última Página', 'Um pouco mordido no canto.']],
   /* o que cada comidinha dá na fase (uma por partida) e o que cada livro faz na bolsa (um por vez) */
@@ -623,6 +638,13 @@ globalThis.TXT = {
   poder: ['+1 desfazer por partida', 'Mostra uma cor a mais na fila', 'Perdeu? Volta com +1 Improvisa!', 'Cada lanche vale por dois', '+2 faros da Mary por partida', '+1 em cada ajuda'],
   /* figurino que o Diretor pede em cada capítulo; vencer vestida assim rende lanche (3 por capítulo) */
   figurino: [[['roupa', 1]], [['roupa', 2], ['cabelo', 1]], [['roupa', 3], ['cabelo', 2]], [['roupa', 4], ['cabelo', 3]], [['roupa', 5], ['acessorio', 2]], [['roupa', 6], ['acessorio', 3]]],
+  /* tela A turma: [quem, cor do fundo, pista, frase]. A pista fala do desenho; quem é na vida real, ela descobre */
+  semelhanca: 'Qualquer semelhança é de propósito.',
+  turma: [['planilha', '#CFC6F5', 'Óculos, cachos e cara de séria. A ironia vem de brinde.', 'Nossa. Que surpresa.'], ['fole', '#A9E8C6', 'Camisa rosa, sanfona no peito e um olho sempre no relógio.', 'Era às sete. São sete e dois!'],
+    ['torta', '#FFB9D2', 'Vestido amarelo. Pra ela, todo mundo é criança. Até você.', 'Já comeu? Leva um casaquinho.'], ['diretor', '#FFD08A', 'Cachinhos, barba e cabeça nas nuvens. Menos com você.', 'Oi? Estava gravando?'],
+    ['croche', '#FFD95C', 'Blusa de crochê, argolas e um pé que não para de dançar.', 'Eu topo! O que é?'], ['bigode', '#8FD8FF', 'O apelido entrega metade. O alto astral entrega o resto.', 'Bora! Pra onde, a gente vê.'],
+    ['cachinho', '#CFC6F5', 'Cachos que não acabam e um sorriso que chega antes.', 'Cadê a Mary?'], ['brisa', '#FFD08A', 'Óculos escuros e camisa branca. Some do nada, volta animada.', 'Oi, sumida! Ih, a sumida sou eu.'],
+    ['mary', '#A9E8C6', 'Branquinha, orelha dobrada, língua de fora. Precisa de pista?', 'Au.'], ['larica', '#FFB9D2', 'Cabelo azul e uma mala que não fecha. Essa você conhece.', 'Calma, eu improviso.']],
   /* missões (regras em missoes.js): [o que fazer, o que se diz quando ela consegue] */
   missoes: [['Ache a Mary antes de fechar 6 malas.', 'Mary jura que se deixou achar.'], ['Junte as letras na ordem: L, I, V, R, O.', 'Letra por letra, sem furar fila.'], ['Vença sem ajuda nenhuma, nem da Mary.', 'E sem pisar em nenhum pé.'],
     ['Quebre todo o gelo antes de fechar 6 malas.', 'Quebrou o gelo. Literalmente.'], ['Nunca deixe mais de 3 coisas no Segura aí.', 'Mesa pra dez, bagunça pra três.'], ['Junte as 3 fotos antes de fechar 8 malas.', 'Todo mundo na foto, e a tempo.']],
@@ -633,39 +655,45 @@ globalThis.TXT = {
 <script>
 /* novela.js: o roteiro. Cada fala: [quem, humor, texto, extra].
    a = abertura do capítulo, f = fim do capítulo, e = erros de gravação.
-   extra: { n: nota entre parênteses, p: pista que aparece, m: pose da Mary, l: pose da Lariça }
+   extra: { n: nota entre parênteses, p: pista que aparece, m: pose da Mary, l: pose da Lariça, d: 1 = fala dançando }
+   Vozes: Seu Fole vive de olho na hora; Dona Torta trata todo mundo igual criança; Crochê e Bigode topam tudo;
+   Planilha é séria e sarcástica; o Diretor é desligado, menos com a Lariça (a câmera dele só filma ela); Brisa some do nada e volta animada.
+   O arco do Fole: apressa a turma a história inteira e, no reencontro, vem sem relógio.
    Segredo da história: Lariça escreveu "Fim." na última página, a turma ficou quieta, e a Mary viu. */
 globalThis.NOVELA = {
   a: [
-    [['planilha', 'ops', 'Estava aqui. Página 48, com clipe e etiqueta.'], ['larica', 'feliz', 'Calma. Às vezes ela só foi dar uma volta.'], ['planilha', 'desconfiada', 'Lariça. É uma página.'],
-      ['torta', 'desconfiada', 'E o que estava escrito nela?'], ['larica', 'ops', 'Fui eu que escrevi. Uma palavra só. Depois eu conto.', { l: 'pensa' }], ['mary', '', 'Au.', { n: 'Ninguém perguntou nada, Mary.', m: 'curiosa' }]],
-    [['planilha', 'feliz', 'Procurem por ordem alfabética. Eu fico com P de página.'], ['torta', 'rindo', 'Eu fico com C de café.'], ['larica', 'feliz', 'E eu fico com o livro que me escolher.'], ['planilha', 'desconfiada', 'Isso não é um método.'], ['larica', 'pisca', 'É o único que funciona.']],
-    [['diretor', 'fala', 'Quero um álibi de cada um. Com brilho.'], ['fole', 'rindo', 'Eu estava tocando sanfona. A rua inteira é testemunha.'], ['planilha', 'feliz', 'Eu estava conferindo a lista de quem trouxe a lista.'], ['larica', 'ops', 'Eu estava procurando meu outro sapato. Ainda estou.'], ['torta', 'desconfiada', 'Eu estava olhando vocês. Por isso sei de tudo.']],
-    [['torta', 'desconfiada', 'Quem escolheu a neve?'], ['fole', 'feliz', 'A gente votou. Ganhou “qualquer lugar, contanto que junto”.'], ['larica', 'pisca', 'Eu votei nisso três vezes.'], ['planilha', 'feliz', 'Dá pra ver no gráfico.'],
+    [['planilha', 'ops', 'Estava aqui. Página 48, com clipe e etiqueta.'], ['larica', 'feliz', 'Calma. Às vezes ela só foi dar uma volta.'], ['planilha', 'desconfiada', 'Claro. Foi comprar pão e já volta.'],
+      ['fole', 'desconfiada', 'E são sete e dois. A gente saía às sete!'], ['torta', 'feliz', 'Calma, criançada. E o que estava escrito nela?'], ['larica', 'ops', 'Fui eu que escrevi. Uma palavra só. Depois eu conto.', { l: 'pensa' }], ['mary', '', 'Au.', { n: 'Ninguém perguntou nada, Mary.', m: 'curiosa' }]],
+    [['planilha', 'feliz', 'Procurem por ordem alfabética. É o abecedário, vocês já viram.'], ['torta', 'feliz', 'E todo mundo de mãos dadas, pra ninguém se perder.'], ['larica', 'rindo', 'Torta, aqui só tem adulto.'], ['torta', 'desconfiada', 'É o que mais se perde.'],
+      ['larica', 'pisca', 'Eu vou atrás do livro que me escolher.'], ['planilha', 'desconfiada', 'Ótimo método. Já funcionou zero vezes.'], ['fole', 'desconfiada', 'E com zero pressa! A feira fecha em duas horas!']],
+    [['diretor', 'fala', 'Quero um álibi de cada um. Já está gravando? Está?'], ['fole', 'desconfiada', 'Às oito eu estava pronto. Às oito e cinco, reclamando. A rua inteira ouviu.'], ['planilha', 'desconfiada', 'Eu estava esperando vocês. É o que eu faço da vida.'], ['larica', 'ops', 'Eu estava procurando meu outro sapato. Ainda estou.'], ['torta', 'desconfiada', 'Eu estava olhando vocês brincarem. Por isso sei de tudo.'],
+      ['brisa', 'rindo', 'Oi, gente! Que saudade! Vou ali e já volto!', { n: 'Não voltou.' }], ['planilha', 'desconfiada', 'Vista às nove. Sumida às nove e um. Um recorde.']],
+    [['torta', 'desconfiada', 'Quem escolheu a neve? Põe o gorro, menina.'], ['larica', 'rindo', 'Torta, eu já estou de gorro.'], ['torta', 'feliz', 'Então põe outro.'], ['fole', 'feliz', 'A gente votou, e no horário. Ganhou “qualquer lugar, contanto que junto”.'], ['larica', 'pisca', 'Eu votei nisso três vezes.'], ['planilha', 'desconfiada', 'Eu contei. Que democracia bonita.'],
       ['larica', 'saudade', 'Está tão quieto aqui. Dá até pra ouvir a saudade.', { l: 'aperta' }], ['mary', '', 'Au.', { n: 'Sentou em cima do pé dela, pra esquentar.', m: 'pidona' }]],
-    [['torta', 'feliz', 'Mesa pra cinco. E um potinho de água.'], ['diretor', 'fala', 'Temos uma testemunha: a câmera do ramen.'], ['planilha', 'feliz', 'Dividimos a conta por igual ou por mordida?'], ['larica', 'rindo', 'Por história. Quem contar a melhor não paga.'], ['fole', 'rindo', 'Então eu nunca mais pago nada.']],
-    [['planilha', 'emocionada', 'Todo mundo veio. Ninguém desmarcou. Vou até imprimir.'], ['croche', 'rindo', 'Cheguei! Trouxe biscoito e uma fofoca de três verões atrás.'], ['bigode', 'feliz', 'Eu trouxe gelo. Virou água. Trouxe água.'], ['cachinho', 'rindo', 'Cadê a Mary? Cadê a Mary? Cadê a Mary?'], ['brisa', 'feliz', 'Eu sumi do grupo. Mas do grupo mesmo, nunca saí.'],
-      ['torta', 'feliz', 'Faz tempo que a gente diz “vamos marcar”.'], ['fole', 'saudade', 'Faz tempo que eu não via essa mesa cheia.'], ['larica', 'feliz', 'Então hoje ninguém marca nada. Hoje a gente fica.', { l: 'abraco' }], ['mary', '', 'Au!', { n: 'Já está cavando.', m: 'cavando' }]],
+    [['torta', 'feliz', 'Mesa pra cinco, um potinho de água e babador pra todo mundo.'], ['diretor', 'fala', 'Temos uma testemunha: a câmera. Eu esqueci ela ligada na praia.'], ['planilha', 'desconfiada', 'Enfim, um esquecimento útil. E a conta, divide como?'], ['larica', 'rindo', 'Por história. Quem contar a melhor não paga.'], ['fole', 'desconfiada', 'Era uma vez uma reserva às sete. São sete e vinte!'], ['brisa', 'rindo', 'Gente, ramen! Amei! Pede um pra mim!', { n: 'Quando o ramen chegou, ela já tinha sumido.' }]],
+    [['planilha', 'emocionada', 'Todo mundo veio. Não estou chorando. É deboche.'], ['croche', 'rindo', 'Cheguei! Cadê a música? Cadê a loucura? Eu topo!', { n: 'Entrou dançando.', d: 1 }], ['bigode', 'rindo', 'Eu topo também! Trouxe gelo, virou água. Melhor: trouxe água!'], ['cachinho', 'rindo', 'Cadê a Mary? Cadê a Mary? Cadê a Mary?'], ['brisa', 'rindo', 'Apareci! E hoje eu não sumo. Juro pela Mary!'], ['diretor', 'ops', 'Era hoje? Ainda bem que eu já estava aqui.'],
+      ['torta', 'emocionada', 'Olha as minhas crianças. Até a de bigode.'], ['fole', 'saudade', 'Faz tempo que a gente diz “vamos marcar”. Hoje eu nem trouxe o relógio.'], ['larica', 'feliz', 'Então hoje ninguém marca nada. Hoje a gente fica.', { l: 'abraco' }], ['mary', '', 'Au!', { n: 'Já está cavando.', m: 'cavando' }]],
   ],
   f: [
-    [['planilha', 'ops', 'Pista número um!', { p: 'pelo' }], ['fole', 'fala', 'É pelo. Branco. Curtinho. Cheiroso.'], ['planilha', 'desconfiada', 'É fiapo de toalha.'], ['larica', 'pisca', 'Toalha que late?'], ['mary', '', 'Au?', { m: 'curiosa' }], ['diretor', 'fala', 'Ninguém sai da praia! Quer dizer, todo mundo sai. A pista aponta pra feira.']],
-    [['torta', 'ops', 'Achei! Olhem a contracapa!', { p: 'pata' }], ['diretor', 'fala', 'Uma pata. Carimbada. Dramática.'], ['fole', 'feliz', 'Deve ser o carimbo da editora.'], ['larica', 'desconfiada', 'Mary, vem cá. Mostra a patinha.'], ['mary', '', 'Au.', { n: 'Escondeu a patinha.', m: 'pidona' }], ['torta', 'desconfiada', 'E ninguém vai comentar? Então tá. Ninguém comentou.']],
-    [['fole', 'saudade', 'Preciso confessar uma coisa.'], ['diretor', 'ops', 'Câmera nele! Silêncio! Zabumba de suspense!'], ['fole', 'emocionada', 'Fui eu… que peguei o último pastel.', { p: 'pastel' }], ['torta', 'ops', 'O DE QUEIJO?'],
-      ['fole', 'saudade', 'A página, não. Mas eu lembro dela. A gente leu, e ficou todo mundo quieto.'], ['larica', 'saudade', 'É. Eu lembro.', { l: 'aperta' }]],
-    [['planilha', 'ops', 'Areia da praia. No meio da neve.', { p: 'areia' }], ['fole', 'fala', 'Alguém trouxe a praia no pé.'], ['torta', 'desconfiada', 'Ou na pata.'], ['larica', 'saudade', 'Sabe o que eu escrevi na última página?', { l: 'aperta' }], ['planilha', 'fala', 'O quê?'],
+    [['planilha', 'ops', 'Pista número um. Segurem os aplausos.', { p: 'pelo' }], ['fole', 'fala', 'É pelo. Branco. Curtinho. Cheiroso.'], ['planilha', 'desconfiada', 'É fiapo de toalha.'], ['larica', 'pisca', 'Toalha que late?'], ['mary', '', 'Au?', { m: 'curiosa' }], ['diretor', 'fala', 'Ninguém sai da praia! O que eu ia falar? Ah. A pista aponta pra feira.'], ['fole', 'fala', 'Abre às oito. Sete e meia, todo mundo na porta!']],
+    [['torta', 'ops', 'Achei, crianças! Olhem a contracapa!', { p: 'pata' }], ['diretor', 'fala', 'Uma pata carimbada! Que linda. O que a gente estava procurando?'], ['fole', 'feliz', 'Deve ser o carimbo da editora.'], ['larica', 'desconfiada', 'Mary, vem cá. Mostra a patinha.'], ['mary', '', 'Au.', { n: 'Escondeu a patinha.', m: 'pidona' }], ['torta', 'desconfiada', 'E ninguém vai comentar? Então tá. Ninguém comentou.']],
+    [['fole', 'saudade', 'Preciso confessar uma coisa.'], ['diretor', 'ops', 'Câmera nele! Cadê a câmera? Ah. Está na minha mão.'], ['fole', 'emocionada', 'Fui eu… que peguei o último pastel.', { p: 'pastel' }], ['torta', 'ops', 'O DE QUEIJO? Antes do almoço?'],
+      ['fole', 'desconfiada', 'Vocês atrasaram quarenta minutos! O pastel, não.'], ['fole', 'saudade', 'A página não fui eu. Mas eu lembro dela. A gente leu, e ficou todo mundo quieto.'], ['larica', 'saudade', 'É. Eu lembro.', { l: 'aperta' }]],
+    [['planilha', 'desconfiada', 'Areia da praia. No meio da neve. Supernormal.', { p: 'areia' }], ['fole', 'fala', 'Alguém trouxe a praia no pé.'], ['torta', 'desconfiada', 'Ou na pata. Quem entrou sem limpar o pé?'], ['larica', 'saudade', 'Sabe o que eu escrevi na última página?', { l: 'aperta' }], ['planilha', 'fala', 'O quê?'],
       ['larica', 'saudade', 'Escrevi “Fim”. Era o último dia, achei que combinava.', { l: 'aperta' }], ['fole', 'saudade', 'Foi aí que ficou todo mundo quieto.']],
-    [['diretor', 'fala', 'Silêncio. Vou dar o play.', { p: 'camera' }], ['torta', 'ops', 'Isso é um rabo. Balançando.'], ['planilha', 'ops', 'Com a página na boca. Sem luva. Sem remorso.'], ['larica', 'ops', 'Mary… foi você?'], ['mary', '', 'Au.', { n: 'Saiu correndo. Direção: praia.', m: 'pagina' }], ['larica', 'emocionada', 'Ela não está fugindo. Está chamando a gente.', { l: 'aperta' }]],
+    [['diretor', 'fala', 'Silêncio. Vou dar o play. Qual é o botão?', { p: 'camera' }], ['torta', 'desconfiada', 'Por que essa câmera só filmou a Lariça?'], ['diretor', 'ops', 'Eu me distraio.'],
+      ['torta', 'ops', 'Olhem atrás dela! Um rabo. Balançando.'], ['planilha', 'ops', 'Com a página na boca. Sem luva. Sem remorso.'], ['larica', 'ops', 'Mary… foi você?'], ['mary', '', 'Au.', { n: 'Saiu correndo. Direção: praia.', m: 'pagina' }], ['larica', 'emocionada', 'Ela não está fugindo. Está chamando a gente.', { l: 'aperta' }]],
     [['larica', 'desconfiada', 'Mary, o que tem nesse buraco?'], ['mary', '', 'Au.', { n: 'Largou a página no pé dela.', p: 'pagina', m: 'feliz' }], ['torta', 'emocionada', 'Toda mordida. E inteirinha.'], ['planilha', 'fala', 'Mas por que ela levaria logo a última?'], ['larica', 'saudade', 'Porque estava escrito “Fim”.', { l: 'aperta' }],
       ['fole', 'feliz', 'Cachorro não lê, Lariça.'], ['larica', 'emocionada', 'A Mary lê gente. Ela viu a nossa cara naquele dia.', { l: 'aperta' }], ['diretor', 'emocionada', 'Ela escondeu o fim. Literalmente. Desculpa, entrou areia no meu olho.'],
-      ['planilha', 'emocionada', 'Se ninguém achasse, todo mundo tinha que voltar pra procurar.'], ['larica', 'emocionada', 'E todo mundo voltou.', { l: 'abraco' }]],
+      ['planilha', 'emocionada', 'Se ninguém achasse, todo mundo tinha que voltar pra procurar.'], ['larica', 'emocionada', 'E todo mundo voltou.', { l: 'abraco' }], ['fole', 'emocionada', 'Na hora certa.', { n: 'Olhou pro pulso. Estava sem relógio.' }]],
   ],
   e: [
-    [['diretor', 'fala', 'Cena 1, tomada 14. Cadê o álbum?'], ['planilha', 'desconfiada', 'A Lariça sentou em cima.'], ['larica', 'ops', 'A mala não fechava!'], ['mary', '', 'Au.', { n: 'Riu.', m: 'feliz' }]],
+    [['diretor', 'fala', 'Cena 1, tomada… qual era mesmo? E cadê o álbum?'], ['planilha', 'desconfiada', 'Tomada 14. E a Lariça está sentada nele.'], ['larica', 'ops', 'A mala não fechava!'], ['mary', '', 'Au.', { n: 'Riu.', m: 'feliz' }]],
     [['diretor', 'feliz', 'Torta, sua fala é “achei uma pista”.'], ['torta', 'rindo', 'Achei uma promoção!'], ['diretor', 'desconfiada', 'Corta.'], ['torta', 'rindo', 'De três por dois!'], ['diretor', 'ops', '…Onde?']],
-    [['diretor', 'fala', 'Fole, a confissão. Com emoção.'], ['fole', 'emocionada', 'Fui eu que peguei o último p…', { n: 'Mastigando.', p: 'pastel' }], ['torta', 'ops', 'Esse era o pastel de cena!'], ['fole', 'rindo', 'Estava muito bem dirigido.']],
-    [['planilha', 'desconfiada', 'Por que a neve está quente?'], ['diretor', 'feliz', 'É farinha. O orçamento acabou no casaco.'], ['larica', 'ops', 'Que casaco?'], ['diretor', 'saudade', 'Exatamente.'], ['torta', 'rindo', 'Farinha? Me dá isso aqui. Faço um bolo.']],
-    [['diretor', 'fala', 'Mary, é só correr com a página.'], ['mary', '', 'Au.', { n: 'Comeu a página.', m: 'feliz' }], ['diretor', 'desconfiada', 'Essa era a página reserva. Tragam a outra reserva.'], ['planilha', 'feliz', 'Eu trouxe nove.']],
-    [['larica', 'feliz', 'Enfim…'], ['diretor', 'desconfiada', 'Corta! Fole, você chora só depois da fala dela.'], ['fole', 'emocionada', 'Não é ensaio. É areia.'], ['torta', 'feliz', 'Toma um lencinho.'], ['planilha', 'feliz', 'Eu trouxe nove.'], ['larica', 'emocionada', 'Vamos repetir? Só pra ficar mais um pouco.', { l: 'aperta' }]],
+    [['diretor', 'fala', 'Fole, a confissão. Com emoção.'], ['fole', 'emocionada', 'Fui eu que peguei o último p…', { n: 'Mastigando.', p: 'pastel' }], ['torta', 'ops', 'Esse era o pastel de cena!'], ['fole', 'desconfiada', 'A gravação era às três. São quatro. Eu almocei a cena.']],
+    [['planilha', 'desconfiada', 'Por que a neve está quente?'], ['diretor', 'feliz', 'É farinha. O orçamento acabou no casaco.'], ['larica', 'ops', 'Que casaco?'], ['diretor', 'ops', 'Ih. Esqueci no carro.'], ['torta', 'rindo', 'Farinha não é brinquedo, crianças. Dá aqui, que eu faço um bolo.']],
+    [['diretor', 'fala', 'Mary, é só correr com a página.'], ['mary', '', 'Au.', { n: 'Comeu a página.', m: 'feliz' }], ['diretor', 'desconfiada', 'Essa era a página reserva. Tragam a outra reserva.'], ['planilha', 'desconfiada', 'Eu trouxe nove. Eu conheço vocês.']],
+    [['larica', 'feliz', 'Enfim…'], ['diretor', 'ops', 'Corta! Ih, gente. Eu não apertei o botão.'], ['planilha', 'desconfiada', 'Nossa. Que surpresa.'], ['fole', 'emocionada', 'Ainda bem. Eu chorei antes da hora.'], ['torta', 'feliz', 'Vem cá, meu filho. Assoa.'], ['larica', 'emocionada', 'Vamos repetir? Só pra ficar mais um pouco.', { l: 'aperta' }], ['croche', 'rindo', 'Eu topo! Dessa vez, com dança!', { d: 1 }], ['bigode', 'rindo', 'Eu topo até sem câmera!']],
   ],
 };
 </script>
@@ -919,10 +947,10 @@ globalThis.NOVELA = {
   const CANO = c => S('M-10-20h17c0 6 0 10 3 13 7 3 14 3 16 8 1 5 1 8 0 11H-10c-2-11-1-21 0-32z', c, -2, -3, 3.8) + S('M13 0c7-1 13 1 14 7v5H14c-2-4-2-8-1-12z', '#fff', -1, -2, 3, '#CFD7EA') + F('M-10.500 8h37c0 3 0 5-1 6H-10c-1-2-1-4-.5-6z', '#fff') + L('M-10 12.500h36', T, 3.4) + L('M0-14l7 1M1-7l8 1M6 0l6-3', '#fff', 2.8);
   const SAIA = 'M83 198h54l17 46c-10 6-18 1-26 5-7 3-12 3-18 0-6 3-11 3-18 0-8-4-16 1-26-5z';
   const LISTRA = 'M82 198h56l11 42c-26 8-52 8-78 0z';
-  const PRETO = '#343A66';
+  const PRETO = '#343A66', PRETA = '#26263A'; /* saia e camiseta: dois pretos, para uma não sumir na outra */
   /* {tras: atrás das pernas, baixo: saia/short, cima, manga: [cor, longa], perna: cor da calça, pe(pele)} */
   const ROUPAS = [
-    ['Camiseta e saia de rolê', { baixo: S(SAIA, PRETO, -5, -4) + L('M96 206l-7 36M110 207v38M124 206l7 36', '#6A76B4', 2.8) + S('M82 195h56l1 8H81z', '#22274C', 0, 0, 3), cima: S(CROPE, '#E4E8F6', -5, -4, 4, '#B9C2DE') + G(110, 181, E(0, 4, 7.500, 6, '#1C86E6') + O(-8, -3, 3.100, '#1C86E6') + O(-3, -8, 3.300, '#1C86E6') + O(3.500, -8, 3.300, '#1C86E6') + O(8.500, -3, 3.100, '#1C86E6')) + L('M97 167h26M99 196h22', '#FF4F8B', 2.6), manga: ['#E4E8F6'], pe: () => CANO(PRETO) }],
+    ['Camiseta e saia de rolê', { baixo: S(SAIA, PRETO, -5, -4) + L('M96 206l-7 36M110 207v38M124 206l7 36', '#6A76B4', 2.8) + S('M82 195h56l1 8H81z', '#22274C', 0, 0, 3), cima: S(CROPE, PRETA, -5, -4, 4, '#14141F') + L('M97 153c6 6 20 6 26 0', '#4A4C68', 2.4) + G(110, 181, E(0, 4, 7.500, 6, '#3FA3FF') + O(-8, -3, 3.100, '#3FA3FF') + O(-3, -8, 3.300, '#3FA3FF') + O(3.500, -8, 3.300, '#3FA3FF') + O(8.500, -3, 3.100, '#3FA3FF')), manga: [PRETA], pe: () => CANO(PRETO) }],
     ['Saída de praia', { baixo: S('M82 198c18 5 38 5 56 0 9 22 16 42 18 62-12 1-22-2-30-10-7 16-14 26-20 38-14 5-30 3-44-6 4-32 12-60 20-84z', '#4FE0D0', -6, -3) + dentro('M82 198c18 5 38 5 56 0 9 22 16 42 18 62-12 1-22-2-30-10-7 16-14 26-20 38-14 5-30 3-44-6 4-32 12-60 20-84z', flor(84, 226, 5, '#fff') + flor(74, 262, 5.500, '#FF4F8B') + flor(136, 226, 5, '#FF4F8B') + flor(143, 248, 5.500, '#fff') + flor(94, 252, 4, '#fff') + flor(108, 210, 4, '#fff')) + L('M126 250c-2-16 0-32 6-48', escura('#4FE0D0', .35), 3.4) + S('M128 200c-8-6-16-2-14 5 4 3 9 2 13 0 0 8 3 15 9 18 2-6 0-12-4-17 6 2 12 2 15-2-3-6-11-9-19-4z', '#FFC61A', -2, -2, 3.4), cima: S(REGATA, '#FF4F8B') + L('M86 176c14 6 34 6 48 0', '#FFB3CE', 3), manga: null, pe: p => SANDALIA('#FFC61A', p) }],
     ['Jardineira da feira', { baixo: S('M78 200h64l8 52c-11 4-23 4-33 1l-7-22-7 22c-10 3-22 3-33-1z', '#22B573') + L('M71 243c11 4 22 4 32 1M149 243c-11 4-22 4-32 1M110 214v16', '#A8EBCB', 2.6), cima: S(CROPE, '#fff', -5, -4, 4, '#D3DDF0') + dentro(CROPE, L('M70 160h80M70 170h80M70 180h80M70 190h80M70 200h80', '#FF4F8B', 3.6)) + S('M89 172h42l5 34c-18 5-34 5-52 0z', '#22B573') + L('M91 173l-4-22M129 173l4-22', T, 11) + L('M91 173l-4-22M129 173l4-22', '#22B573', 4.6) + S('M99 182h22v11c-6 5-16 5-22 0z', '#53D49A', -2, -2, 3) + O(91, 175, 3.6, '#FFC61A', 2.4) + O(129, 175, 3.6, '#FFC61A', 2.4) + G(116, 181, L('M0 0v-9', '#138553', 3) + flor(0, -12, 3.2, '#FF4F8B', '#FFC61A')), manga: ['#fff', 0, '#FF4F8B'], pe: () => TENIS('#FFC61A') }],
     ['Saia de crochê da folia', { baixo: L([72, 78, 84, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 149].map((x, k) => `M${x} ${238 + (k % 3)}l${x < 110 ? -2 : 2} 17`).join(''), T, 4.4) + S(LISTRA, '#22B573', -4, -3) + dentro(LISTRA, ['#FFC61A', '#E8364F', '#2B2036', '#22B573', '#FFC61A', '#E8364F'].map((c, k) => L(`M66 ${206 + k * 6.6}c28 6 60 6 88 0`, c, 6.7)).join('') + L([209, 222, 235].map(y => `M66 ${y}c28 6 60 6 88 0`).join(''), 'rgba(43,32,54,.45)', 1.8).replace('/>', ' stroke-dasharray="1.500 4.500"/>')) + `<path d="${LISTRA}" fill="none" stroke="${T}" stroke-width="4"/>` + S('M81 195c18 5 40 5 58 0l1 8c-20 6-40 6-60 0z', '#2B2036', -1, -2, 3.4, '#1B1430'), cima: S('M84 158c16 7 36 7 52 0 2 8 0 14-2 20l1 19c-16 6-34 6-50 0l1-19c-2-6-4-12-2-20z', '#3A3358', -4, -3, 4, '#241D3E') + [[95, 172], [108, 178], [123, 171], [99, 188], [117, 189]].map(([x, y], i) => i % 2 ? O(x, y, 2, '#FFEEA8') : selo(ESTRELA, x, y, .4, '#FFC61A', 1.6)).join(''), manga: null, pe: () => CANO('#22B573') }],
@@ -1062,11 +1090,17 @@ globalThis.NOVELA = {
   /* cabelo cacheado: união de cachos com risquinhos de volume */
   const cachos = (l, c, hl) => cacho(l, c) + l.map(([x, y, r], i) => L(`M${x - r * .55} ${y - r * .1}a${r * .55} ${r * .55} 0 0 1 ${r * .9}-${r * .28}`, i % 3 ? escura(c, .45) : hl, 2.6)).join('');
   const espelha = l => l.flatMap(([x, y, r]) => x ? [[-x, y, r], [x, y, r]] : [[x, y, r]]);
-  const REPARTE = 'M4-66C-34-68-53-38-47 8c8-7 13-14 17-22C-14-20 0-32 8-46c6 16 20 28 32 34 2 6 4 13 7 20C54-38 40-66 4-66z';
-  const ombro = (p, cor, d, extra = '') => busto(p[0], p[0]) + S(d, cor, -4, -3) + extra;
+  /* cabelo para trás, testa livre: sem franja, só a linha do cabelo; x é onde ele se divide, y a altura da risca */
+  const LINHA = (x, y) => `C45-3 45-13 40-22 34-34 ${x + 15}-41 ${x}${y} ${x - 14}-41-34-34-40-22-45-13-45-3-47 12`;
+  const testa = (c, hl, x = 0, y = -48) => S(`M-47 12C-57-38-37-67 0-67S57-38 47 12${LINHA(x, y)}z`, c, -3, -2) + L(`M${x - 4}-55C-22-55-38-44-46-24M${x + 6}-56C26-54 40-43 47-22`, hl, 2.6);
+  /* a mesma linha em cabelo cacheado: sem contorno por fora, para se misturar aos cachos de trás; g = fios brancos nas têmporas */
+  const testaC = (c, hl, x = 0, y = -48, g) => F(`M-47 12C-58-14-54-40-36-54-14-66 14-66 36-54 54-40 58-14 47 12${LINHA(x, y)}z`, c) + L(`M47 12${LINHA(x, y)}`, T, 4) +
+    L(`M${x - 6}-51c-3-6-9-9-16-8M${x + 7}-51c3-6 9-9 16-8M-44-27c-2-7 0-13 5-17M44-27c2-7 0-13-5-17`, hl, 2.8) + (g ? L('M-47-4c-6-5-8-12-6-19M-41-18c-6-6-7-14-3-21M-32-32c-4-7-3-13 2-18M47-4c6-5 8-12 6-19M41-18c6-6 7-14 3-21M32-32c4-7 3-13-2-18', g, 3) : '');
+  const COLO = 'M58 158c-22 4-32 18-34 42l-2 26h156l-2-26c-2-24-12-38-34-42-10-3-24-4-42-4s-32 1-42 4z'; /* ombros de fora: o pescoço emenda no colo */
+  const ombro = (p, cor, d, extra = '') => busto(p[0], p[0], COLO) + F('M88 145h24v20h-24z', p[0]) + S(d, cor, -4, -3) + extra;
   const argolas = r => [-46, 46].map(x => O(x, 22, r, 'none', 7) + `<circle cx="${x}" cy="22" r="${r}" fill="none" stroke="#FFC61A" stroke-width="3.200"/>`).join('');
   const cabeca = d => `<g class="cabeca">${G(100, 90, d)}</g>`;
-  /* corpo largo e rosto redondo, com papada e marcas de riso: Seu Fole e Crochê, quase sessenta */
+  /* corpo largo e rosto redondo, com papada e marcas de riso: Seu Fole e Dona Torta, quase sessenta */
   const LARGO = 'M56 154c-30 3-48 20-52 48l-3 26h198l-3-26c-4-28-22-45-52-48-12-6-27-8-44-8s-32 2-44 8z', CHEIO = 'M57 156c-26 3-40 18-43 44l-3 26h178l-3-26c-3-26-17-41-43-44-12-6-26-8-43-8s-31 2-43 8z';
   const REDONDO = 'M-43-8C-44-34-26-49 0-49s44 15 43 41c4 8 6 16 5 25-2 17-15 29-29 35-7 3-13 4-19 4s-12-1-19-4c-14-6-27-18-29-35-1-9 1-17 5-25z', CARECA = 'M-44-10C-46-44-28-64 0-64s46 20 44 54c5 8 8 18 7 28-2 20-17 33-32 39-7 2-13 3-19 3s-12-1-19-3c-15-6-30-19-32-39-1-10 2-20 7-28z';
   const papada = (c, y) => S(`M-37 ${y - 22}c-3 22 14 36 37 36s40-14 37-36z`, c, -3, -5, 4);
@@ -1076,7 +1110,7 @@ globalThis.NOVELA = {
     /* planeja tudo, e tem razão */
     planilha: ['Planilha', hu => { const p = PELES[1], r = '#D8243F', bl = '#4B4570';
       return `<g class="cabelo-atras">${G(100, 90, F('M-50-40h100V70H-50z', escura(PT)) + cachos(espelha(LONGO), PT, '#6C5E93'))}</g>` + busto(p[0], bl) + S('M80 150c6 12 34 12 40 0l8 6c-6 18-50 18-56 0z', bl, -2, -2, 3.8) + L('M94 170l-3 16M106 170l3 16', '#E7E2F5', 3) +
-        cabeca(cara({ pele: p, humor: hu, sobr: PT, iris: '#5A3A1E', largo: 1, extra: SEPTO }) + S(REPARTE, PT, -4, -3) + L('M6-46c0-6-1-11-4-16M-28-22c3-12 10-22 20-29M30-24c-3-9-9-17-17-24', '#6C5E93', 2.8) + `<g fill="#fff" fill-opacity=".2" stroke="${T}" stroke-width="5.400"><path d="M-40-9c10-4 26-3 35 1 1 14-4 24-16 24-13 0-18-10-19-25zM40-9C30-13 14-12 5-8 4 6 9 16 21 16c13 0 18-10 19-25z"/></g>` + L('M-5-4c3-2 7-2 10 0', T, 4.4)) +
+        cabeca(cara({ pele: p, humor: hu, sobr: PT, iris: '#5A3A1E', largo: 1, extra: SEPTO }) + testaC(PT, '#6C5E93', 6) + `<g fill="#fff" fill-opacity=".2" stroke="${T}" stroke-width="5.400"><path d="M-40-9c10-4 26-3 35 1 1 14-4 24-16 24-13 0-18-10-19-25zM40-9C30-13 14-12 5-8 4 6 9 16 21 16c13 0 18-10 19-25z"/></g>` + L('M-5-4c3-2 7-2 10 0', T, 4.4)) +
         `<g class="braco-e">${membro([[40, 184], [26, 216], [64, 210]], [20, 18, 15], bl)}</g>` + G(142, 184, S('M-26-34h52v68h-52z', '#C98B4C', -3, -3) + P('M-20-26h40v56h-40z', '#fff', 2.6) + S('M-10-40h20v11h-20z', '#CFD7EA', -2, -2, 3) + L('M-14-14l3 3 6-6M-14 0l3 3 6-6M-14 14l3 3 6-6', '#22B573', 3.4) + L('M0-13h14M0 1h14M0 15h10', '#8FA2D8', 3.4), 9) + `<g class="braco-d">${membro([[162, 188], [184, 214], [162, 210]], [20, 18, 15], bl)}${G(160, 210, mao('punho', p[0], -1), -80)}${[[143, 203], [143, 210], [145, 217]].map(([x, y]) => E(x, y, 3.200, 2.600, r, 1.6)).join('')}</g>`; }],
     /* sanfoneiro */
     fole: ['Seu Fole', hu => { const p = ['#F8D3BC', '#F0907E'], c = '#FF9CC2';
@@ -1086,25 +1120,25 @@ globalThis.NOVELA = {
         `<g class="braco-e">${membro([[28, 186], [14, 210], [40, 207]], [26, 21, 18], c, .8)}${G(42, 204, mao('punho', p[0]), 80)}</g><g class="braco-d">${membro([[172, 186], [186, 210], [160, 207]], [26, 21, 18], c, .8)}${G(158, 204, mao('punho', p[0], -1), -80)}${ouro('M165 197c-3 5-3 12 1 18')}</g>`; }],
     /* café, torta e fofoca */
     torta: ['Dona Torta', hu => { const p = PELES[2], v = '#FFD95C';
-      return `<g class="cabelo-atras">${G(100, 90, F('M-52-40h104V46H-52z', escura(PT)) + cachos(espelha([[0, -62, 27], [28, -54, 25], [50, -34, 24], [63, -8, 23], [66, 20, 22], [58, 44, 20]]), PT, '#7A5E6E'))}</g>` + ombro(p, v, 'M64 176c10 8 24 10 36 2 12 8 26 6 36-2l12 48H52z', L('M68 178l-4-24M132 178l4-24', T, 9) + L('M68 178l-4-24M132 178l4-24', v, 4)) + L('M82 156c6 14 30 14 36 0', T, 5) + L('M82 156c6 14 30 14 36 0', '#FFC61A', 2.4) + O(100, 169, 4, '#FFC61A', 2.4) +
-        cabeca(cara({ pele: p, humor: hu, sobr: PT, iris: '#3E2415', labio: '#B5405A', largo: 1, extra: L('M-31 12c-3 2-4 4-5 7M31 12c3 2 4 4 5 7', escura(p[0], .24), 2.4) }) + cachos([[-38, -30, 13], [-26, -44, 15], [-7, -50, 16], [14, -49, 16], [31, -39, 14], [42, -24, 11], [-46, -14, 10]], PT, '#7A5E6E') + argolas(5)) +
-        `<g class="braco-d">${membro([[160, 184], [184, 214], [158, 204]], [20, 17, 14], p[0])}${G(142, 192, S('M-17-13h34v14c0 11-7 17-17 17s-17-6-17-17z', '#FF4F8B', -3, -3, 3.8) + L('M17-9c13-3 13 16 0 15', T, 8) + L('M17-9c13-3 13 16 0 15', '#FF4F8B', 3) + E(0, -13, 17, 4.5, '#6B3E26', 3.2) + `<g class="fumaca">${L('M-7-22c-5-6 5-9 1-16M6-22c-5-6 5-9 1-16', '#fff', 4)}</g>`)}${G(158, 203, mao('punho', p[0], -1), -72)}${ouro('M170 200c-3 5-3 9 0 14')}</g><g class="braco-e">${membro([[40, 184], [18, 214], [44, 212]], [20, 17, 14], p[0])}</g>`; }],
+      return `<g class="cabelo-atras">${G(100, 90, F('M-52-40h104V46H-52z', escura(PT)) + cachos(espelha([[0, -62, 27], [28, -54, 25], [50, -34, 24], [63, -8, 23], [66, 20, 22], [58, 44, 20]]), PT, '#A8A2B8'))}</g>` + busto(p[0], p[0], CHEIO) + S('M54 180c14 9 32 11 46 2 14 9 32 7 46-2l18 46H36z', v, -4, -3) + L('M73 184l-4-29M119 183l5-28', T, 10) + L('M73 184l-4-29M119 183l5-28', v, 5) + L('M80 157c6 16 34 16 40 0', T, 5) + L('M80 157c6 16 34 16 40 0', '#FFC61A', 2.4) + O(100, 170, 4, '#FFC61A', 2.4) +
+        cabeca(papada(p[0], 52) + cara({ pele: p, humor: hu, sobr: PT, iris: '#3E2415', labio: '#B5405A', largo: 1, forma: REDONDO, extra: riso(p[0]) }) + testaC(PT, '#8D86A3', -6, -47, '#D2CDDD') + argolas(5)) +
+        `<g class="braco-d">${membro([[164, 186], [190, 215], [160, 204]], [25, 21, 16], p[0])}${G(142, 192, S('M-17-13h34v14c0 11-7 17-17 17s-17-6-17-17z', '#FF4F8B', -3, -3, 3.8) + L('M17-9c13-3 13 16 0 15', T, 8) + L('M17-9c13-3 13 16 0 15', '#FF4F8B', 3) + E(0, -13, 17, 4.5, '#6B3E26', 3.2) + `<g class="fumaca">${L('M-7-22c-5-6 5-9 1-16M6-22c-5-6 5-9 1-16', '#fff', 4)}</g>`)}${G(158, 203, mao('punho', p[0], -1), -72)}${ouro('M170 200c-3 5-3 9 0 14')}</g><g class="braco-e">${membro([[36, 186], [10, 215], [42, 213]], [25, 21, 16], p[0])}</g>`; }],
     /* voz do reality */
     diretor: ['Diretor', hu => { const p = PELES[2], c = '#F6F2EA', se = '#D5CCBC';
       return busto(p[0], c, undefined) + S('M82 152l18 18 18-18 9 6-19 26-8-8-8 8-19-26z', c, -2, -3, 3.8, se) + L('M100 180v40', se, 3) + S('M118 194h32v17h-32z', '#FFC61A', -2, -2, 3) + L('M124 202h20', T, 3) +
         cabeca(cara({ pele: p, humor: hu, cilio: false, sobr: PT, iris: '#3B2314', largo: 1, extra: F('M-40 6c0 22 8 34 22 41 11 5 25 5 36 0 14-7 22-19 22-41-3 14-8 22-15 26-8-6-42-6-50 0-7-4-12-12-15-26z', PT, .35) }) + S('M-11 41c6 3 16 3 22 0 1 6-4 10-11 10s-12-4-11-10z', PT, 0, 0, 2.4) + L('M-15 18c4-4 9-4 14-1 6-3 11-3 16 1', PT, 4.6) +
-          cachos([[-44, -28, 12], [-38, -44, 15], [-20, -56, 17], [2, -61, 18], [23, -56, 17], [39, -43, 15], [45, -27, 12], [-24, -38, 13], [-4, -43, 14], [16, -41, 14], [31, -32, 11]], PT, '#6C5E93') + L('M-50 2C-58-90 58-90 50 2', T, 9) + L('M-50 2C-58-90 58-90 50 2', '#CFD7EA', 3.6) + S('M-60-8h17v28h-17c-5-8-5-20 0-28zM60-8H43v28h17c5-8 5-20 0-28z', '#FF4F8B', -3, -3) + L('M-52 20c0 16 12 21 24 19', T, 5) + E(-26, 38, 5.500, 4.500, T)) +
+          cachos([[-46, -28, 11], [-38, -44, 15], [-20, -56, 17], [2, -61, 18], [23, -56, 17], [39, -43, 15], [46, -28, 11], [-27, -46, 11], [-10, -50, 11], [8, -50, 11], [25, -46, 11]], PT, '#6C5E93') + L('M-50 2C-58-90 58-90 50 2', T, 9) + L('M-50 2C-58-90 58-90 50 2', '#CFD7EA', 3.6) + S('M-60-8h17v28h-17c-5-8-5-20 0-28zM60-8H43v28h17c5-8 5-20 0-28z', '#FF4F8B', -3, -3) + L('M-52 20c0 16 12 21 24 19', T, 5) + E(-26, 38, 5.500, 4.500, T)) +
         `<g class="braco-e">${membro([[36, 188], [22, 216], [52, 200]], [21, 18, 15], c)}${G(60, 186, S('M-6-16l34-16v44L-6-2z', '#8FD8FF', -3, -3, 4) + S('M-20-16h15v15h-15z', '#FF4F8B', -2, -2) + L('M-12-1l3 12', T, 7), -14)}${G(52, 200, mao('punho', p[0]), 30)}</g><g class="braco-d">${membro([[164, 188], [186, 208], [172, 172]], [21, 18, 15], c)}${G(172, 170, mao('aponta', p[0], -1), -6)}</g>`; }],
     /* quem chega no reencontro */
     croche: ['Crochê', hu => { const p = PELES[3], w = '#FBF6EA';
-      return `<g class="cabelo-atras">${G(100, 90, F('M-52-40h104V72H-52z', escura(PT)) + cachos(espelha([[0, -60, 24], [18, -56, 20], [36, -44, 19], [50, -26, 18], [58, -4, 17], [62, 18, 17], [63, 40, 16], [61, 60, 16], [55, 78, 14]]), PT, '#B9B4CC'))}</g>` + busto(p[0], p[0], CHEIO) + S('M58 180c24-6 60-6 84 0l22 46H36z', w, -4, -3) + ([188, 198, 208, 218].map(y => L(`M${64 - (y - 188) * .6} ${y}h${72 + (y - 188) * 1.2}`, '#D9C9A8', 2.4).replace('/>', ' stroke-dasharray="3 5"/>')).join('') + L('M64 180l14-24M136 180l-14-24', T, 9) + L('M64 180l14-24M136 180l-14-24', w, 4)) +
-        cabeca(papada(p[0], 52) + cara({ pele: p, humor: hu, sobr: PT, iris: '#2F1A10', labio: '#A3203F', largo: 1, forma: REDONDO, extra: riso(p[0]) }) + S('M10-66C-32-70-54-38-47 6c8-4 12-10 14-18C-20-22 0-34 14-52c8 12 20 22 26 32 3 8 5 16 7 24C55-38 42-64 10-66z', PT, -4, -3) + L('M-34-16c6-14 18-26 34-34M34-26c-4-8-10-15-17-21M-40-10c4-16 14-30 30-41M40-14c-3-12-10-22-19-30', '#CFCBDC', 2.8) + argolas(8)); }],
+      return `<g class="cabelo-atras">${G(100, 90, F('M-52-40h104V72H-52z', escura(PT)) + cachos(espelha([[0, -60, 24], [18, -56, 20], [36, -44, 19], [50, -26, 18], [58, -4, 17], [62, 18, 17], [63, 40, 16], [61, 60, 16], [55, 78, 14]]), PT, '#6C5E93'))}</g>` + ombro(p, w, 'M70 178c18-4 42-4 60 0l14 46H56z',  [187, 196, 205, 214].map(y => { const x = Math.round(76 - (y - 178) * .3); return L(`M${x} ${y}H${200 - x}`, '#D9C9A8', 2.4).replace('/>', ' stroke-dasharray="3 5"/>'); }).join('') + L('M74 178l8-25M126 178l-8-25', T, 8) + L('M74 178l8-25M126 178l-8-25', w, 3.4)) +
+        cabeca(cara({ pele: p, humor: hu, sobr: PT, iris: '#2F1A10', labio: '#A3203F', largo: 1 }) + testaC(PT, '#6C5E93', 0, -43) + argolas(8)); }],
     cachinho: ['Cachinho', hu => { const p = PELES[2], c = '#6B4632';
       return `<g class="cabelo-atras">${G(100, 90, F('M-52-40h104V76H-52z', escura(c)) + cachos(espelha([[0, -58, 26], [28, -52, 23], [48, -32, 22], [60, -6, 21], [66, 20, 20], [67, 46, 20], [62, 70, 18]]), c, '#A87A58'))}</g>` + ombro(p, '#FF7A1A', 'M66 174c12 8 24 8 34 4 10 4 22 4 34-4l12 50H54z', L('M70 176l-3-22M130 176l3-22', T, 9) + L('M70 176l-3-22M130 176l3-22', '#FF7A1A', 4)) +
-        cabeca(cara({ pele: p, humor: hu, sobr: '#4A2E20', iris: '#4A2A16', labio: '#C9556A', largo: 1 }) + S(REPARTE, c, -4, -3) + L('M6-46c0-6-1-11-4-16M-28-22c3-12 10-22 20-29M30-24c-3-9-9-17-17-24', '#A87A58', 3)); }],
+        cabeca(cara({ pele: p, humor: hu, sobr: '#4A2E20', iris: '#4A2A16', labio: '#C9556A', largo: 1 }) + testaC(c, '#A87A58', -12)); }],
     brisa: ['Brisa', hu => { const p = PELES[1], w = '#F8F6F2', se = '#D3DDF0';
       return `<g class="cabelo-atras">${S('M100 20C54 18 44 56 48 92c2 18-2 30 0 42 14 8 28 4 34-4h36c8 8 24 10 34 2 0-14-2-24 0-40 4-38-8-70-52-72z', PT, -5, -3)}</g>` + busto(p[0], w) + S('M82 150l18 26 18-26 10 7-22 40h-12l-22-40z', w, -2, -3, 3.8, se) + F('M86 152l14 22 14-22z', p[0]) + L('M100 196v26M70 196c4 6 4 14 2 22M130 196c-4 6-4 14-2 22', se, 3) +
-        cabeca(cara({ pele: p, humor: hu, sobr: PT, labio: '#C9556A', largo: 1 }) + S('M8-64C-32-68-54-38-46 12c7-12 12-26 14-38C-18-24 2-32 14-48c10 10 22 20 26 34 2 8 4 16 6 24C54-34 42-62 8-64z', PT, -4, -3) + L('M-32-28c6-12 16-20 30-26M34-28c-4-7-9-13-16-18', '#6C5E93', 2.8) + S('M-38-7c10-4 25-4 33 0 1 14-5 23-16 23S-39 8-38-7zM5-7c9-4 23-4 33 0 1 15-5 23-17 23S4 7 5-7z', '#2A2350', -2, -3, 4.6) + L('M-6-3c4-3 8-3 12 0', T, 5) + L('M-31-1l6 8M12-1l6 8', '#8B7BC8', 4) + argolas(6)); }],
+        cabeca(cara({ pele: p, humor: hu, sobr: PT, labio: '#C9556A', largo: 1 }) + testa(PT, '#6C5E93', 4, -46) + S('M-38-7c10-4 25-4 33 0 1 14-5 23-16 23S-39 8-38-7zM5-7c9-4 23-4 33 0 1 15-5 23-17 23S4 7 5-7z', '#2A2350', -2, -3, 4.6) + L('M-6-3c4-3 8-3 12 0', T, 5) + L('M-31-1l6 8M12-1l6 8', '#8B7BC8', 4) + argolas(6)); }],
     bigode: ['Bigode', hu => { const p = PELES[1], c = '#454A72';
       return busto(p[0], c) + S('M82 151c7 11 29 11 36 0l7 5c-8 15-42 15-50 0z', c, -2, -2, 3.8) + selo(ESTRELA, 132, 194, .9, '#FFC61A', 2.6) +
         cabeca(cara({ pele: p, humor: hu, cilio: false, sobr: '#3A2A22', iris: '#5A3A1E', largo: 1, forma: 'M-40-8C-41-42-25-61 0-61s41 19 40 53c0 24-8 40-20 48-7 5-13 7-20 7s-13-2-20-7C-32 32-40 16-40-8z', extra: F('M-39 10c2 18 9 29 21 36 11 4 25 4 36 0 12-7 19-18 21-36-5 10-9 16-15 19-8-4-40-4-48 0-6-3-10-9-15-19z', '#3A2A22', .2) }) + L('M-24-47c5-5 10-8 16-9', '#fff', 6) + S('M-19 20c4-7 13-8 19-4 6-4 15-3 19 4-6 2-13 3-19 1-6 2-13 1-19-1z', '#3A2A22', 0, -1, 2)); }],
@@ -1905,7 +1939,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     tela(cenaFundo(cap, k) + `<div class="inicio"><div class="topo"><button class="redondo" data-a="opcoes" aria-label="Opções">${IC.opc}</button>${somBt()}</div><div class="logo">${logo}</div>` +
       `<div class="gente"><div class="l" ${nova ? '' : 'data-a="visual"'}>${G.larica(s.visual, 'parada', 'feliz')}</div><div class="m">${G.mary('feliz')}</div></div>` +
       `<button class="btn go" data-a="continuar">${nova ? 'Jogar' : fim && !s.meio ? 'Só mais uma' : 'Continuar'}${nova ? '' : `<small>${s.meio && s.meio.rede ? 'modo sem fim, de onde parou' : fim && !s.meio ? 'modo sem fim' : X.caps[cap].fases[k]}</small>`}</button>` +
-      (nova ? '' : `<div class="dupla"><button class="btn menor papel" data-a="album">Álbum</button><button class="btn menor papel" data-a="colecao">Coleção</button></div>`) +
+      (nova ? '' : `<div class="dupla tres"><button class="btn menor papel" data-a="album">Álbum</button><button class="btn menor papel" data-a="colecao">Coleção</button><button class="btn menor papel" data-a="turma">A turma</button></div>`) +
       (s.feitas.slice(0, 8).every(x => x) && !fim ? `<button class="btn menor sol" data-a="rede">Modo sem fim<small>fases sorteadas que valem comidinha</small></button>` : '') + '</div>');
   }
 
@@ -1970,6 +2004,20 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
       `<div class="rolagem" style="top:${top}">${ab === 'comidas' ? '<div class="nota dica-g">Na fase, faltou ajuda? Toque no botão que acabou e abra a lancheira. Um lanche por partida.</div>' : ab === 'livros' ? '<div class="nota dica-g">Leve um livro na bolsa: ele ajuda em toda fase. Toque para trocar.</div>' : ''}<div class="grade">${g}</div></div>`);
   }
 
+  /* A turma: cada personagem em tamanho grande, com apelido e pista. Tocar nele muda a cara */
+  let quemE = 0, jeito = 0;
+  const CARAS = ['feliz', 'rindo', 'pisca', 'ops', 'desconfiada', 'emocionada'], POSES_M = ['feliz', 'curiosa', 'pidona'];
+  const grande = (q, j) => (q === 'mary' ? G.mary(POSES_M[j % 3]) : q === 'larica' ? G.laricaBusto(d().visual, CARAS[j % 6], undefined, 'parada').replace('viewBox="18 12 184 202"', 'viewBox="0 8 220 202"') : G.amigo(q, undefined, CARAS[j % 6])).replace('<svg ', '<svg preserveAspectRatio="xMidYMax meet" ');
+  const carinha = q => q === 'mary' ? G.maryRosto(48) : q === 'larica' ? busto(d().visual, 48) : G.amigo(q, 48).replace('viewBox="0 0 200 220"', 'viewBox="34 14 132 132"');
+  function turma(i) {
+    const N = X.turma.length; quemE = ((i ?? quemE) % N + N) % N; jeito = 0; const [q, cor, pista, frase] = X.turma[quemE];
+    tela(`<div class="fundo-papel turma">${cab('A turma')}<div class="semelhanca">${X.semelhanca}</div>` +
+      `<div class="retrato" style="--c:${cor}"><button class="quem ${q === 'croche' ? 'danca-a' : ''}" data-a="cara" aria-label="${nomeDe(q)}: mudar a expressão">${grande(q, 0)}</button><button class="redondo ant" data-a="turma" data-n="${quemE - 1}" aria-label="Anterior">${IC.volta}</button><button class="redondo prox" data-a="turma" data-n="${quemE + 1}" aria-label="Próximo">${IC.volta}</button></div>` +
+      `<div class="papel dica-t"><span class="fita">${nomeDe(q)}</span><p>${pista}</p><small>“${frase}”</small></div>` +
+      `<div class="caras">${X.turma.map(([k, c], j) => `<button data-a="turma" data-n="${j}" class="${j === quemE ? 'on' : ''}" style="--c:${c}" aria-label="${nomeDe(k)}">${carinha(k)}</button>`).join('')}</div></div>`);
+  }
+  function cara() { const q = X.turma[quemE][0]; $('.retrato .quem').innerHTML = grande(q, ++jeito); return q; }
+
   function opcoes(aberto) {
     const o = d().opc, ch = (k, n, on) => `<button class="chave ${on ? 'on' : ''}" data-a="opc" data-k="${k}">${n}<i></i></button>`;
     tela(cenaFundo(0, 0) + cab('Opções') + `<div style="padding:10px 18px"><div class="papel">${ch('mudo', 'Som', !o.mudo)}${ch('musica', 'Música', o.musica)}${ch('vibrar', 'Vibrar', o.vibrar)}${ch('calmo', 'Menos animação', calmo())}` +
@@ -2009,7 +2057,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
     if (!cn || ++cn.i >= cn.linhas.length) return false;
     const l = cn.linhas[cn.i], [quem, , txt, x = {}] = l, ant = cn.i ? cn.linhas[cn.i - 1][0] : null;
     let p = cn.palco.indexOf(quem); const entra = p < 0; if (entra) { p = cn.palco[0] === null ? 0 : cn.palco[1] === null ? 1 : cn.palco[0] === ant ? 1 : 0; cn.palco[p] = quem; }
-    const at = document.querySelectorAll('#cartao .ator'); at[p].innerHTML = ator(l); at[p].className = `ator ${p ? 'd' : 'e'} fala ${quem === 'mary' ? 'cao' : ''} ${entra ? 'entra' : 'pulinho'}`; at[1 - p].classList.remove('fala', 'entra', 'pulinho'); at[p].style.animation = 'none'; at[p].offsetWidth; at[p].style.animation = '';
+    const at = document.querySelectorAll('#cartao .ator'); at[p].innerHTML = ator(l); at[p].className = `ator ${p ? 'd' : 'e'} fala ${quem === 'mary' ? 'cao' : ''} ${entra ? 'entra' : 'pulinho'} ${x.d ? 'danca-a' : ''}`; at[1 - p].classList.remove('fala', 'entra', 'pulinho', 'danca-a'); at[p].style.animation = 'none'; at[p].offsetWidth; at[p].style.animation = '';
     const c = $('#cartao .caixa'); c.querySelector('.fita').textContent = nomeDe(quem); c.classList.toggle('dir', p === 1); c.querySelector('p').textContent = txt; c.querySelector('small').textContent = x.n ? '(' + x.n + ')' : '';
     const pt = $('#cartao .pista'); if (x.p) { pt.innerHTML = A.svg('0 0 92 88', PISTA[x.p]) + `<span>${cn.tipo === 'e' ? 'Objeto de cena' : cn.cap === 5 ? 'A página!' : 'Pista nº ' + (cn.cap + 1)}</span>`; pt.hidden = false; SOM.toca('foto'); } else if (cn.i && !cn.linhas[cn.i - 1][3]?.p) pt.hidden = true;
     if (quem === 'mary') SOM.toca('latido', 0, .8); return true;
@@ -2056,7 +2104,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
   }
   globalThis.TELAS = { capAlbum: () => capAlbum,
     /* voltou do visual: o que ficou esperando na tela aparece já com a roupa nova */
-    vestida() { const v = d().visual, q = document.querySelector('.danca .l'); if (q) q.innerHTML = q.parentNode.classList.contains('triste') ? G.larica(v, 'pensa', 'ops') : G.larica(v, 'danca', 'rindo'); document.querySelectorAll('.rosto').forEach(b => b.innerHTML = G.laricaRosto(v)); document.querySelectorAll('#cartao [data-a=usar]').forEach(b => b.textContent = usando([b.dataset.g, +b.dataset.n]) ? 'Usando' : 'Usar'); }, IC, cena, passo, viu, pagina, enfim, derrota, lancheira, cruz, cruzFim, figurino, noFigurino, totalLanches, quantos, errosLivres, inicio, album, missao, estrela, dump, colecao, opcoes, vitoria, novela, placa, voto, apurar, confissao, premio, hora, calmo, usando, fecharCartao() { $('#cartao').hidden = true; $('#cartao').innerHTML = ''; }, fecharTela() { $('#tela').hidden = true; $('#tela').innerHTML = ''; } };
+    vestida() { const v = d().visual, q = document.querySelector('.danca .l'); if (q) q.innerHTML = q.parentNode.classList.contains('triste') ? G.larica(v, 'pensa', 'ops') : G.larica(v, 'danca', 'rindo'); document.querySelectorAll('.rosto').forEach(b => b.innerHTML = G.laricaRosto(v)); document.querySelectorAll('#cartao [data-a=usar]').forEach(b => b.textContent = usando([b.dataset.g, +b.dataset.n]) ? 'Usando' : 'Usar'); }, IC, cena, passo, viu, pagina, enfim, derrota, lancheira, cruz, cruzFim, figurino, noFigurino, totalLanches, quantos, errosLivres, inicio, album, missao, estrela, dump, colecao, turma, cara, opcoes, vitoria, novela, placa, voto, apurar, confissao, premio, hora, calmo, usando, fecharCartao() { $('#cartao').hidden = true; $('#cartao').innerHTML = ''; }, fecharTela() { $('#tela').hidden = true; $('#tela').innerHTML = ''; } };
 })();
 </script>
 <script>
@@ -2228,7 +2276,7 @@ globalThis.CRUZADAS = [{"C":9,"R":8,"s":"PELO","seg":[31,41,66,61],"p":[["chinel
        if (!m && q && q.naFila) { n = q.id * 8 + 2; T.fecharTela(); fimPend = () => jogar(S.d.atual); return cruzar(q.id, true); } if (m && m.rede) return jogar(m.n, { rede: m.rede }); if (m) return jogar(m.n); S.d.atual > 47 ? sortearRede() : jogar(S.d.atual); },
     missao() { if (mi >= 0 && TAB.ativo()) fala(missaoViva() ? 'Missão da fase' : TAB.estado().mi && aj.des ? 'Desfazer traz ela de volta' : 'Fica pra próxima', 4200, false, X.missoes[mi][0]); },
     visual, voltar() { const v = volta; volta = null; v ? v() : irInicio(); },
-    album: b => { sair(); T.album(b.dataset.n === undefined ? undefined : +b.dataset.n); }, colecao: b => T.colecao(b.dataset.q), opcoes: b => T.opcoes(b.dataset.n), rede: sortearRede,
+    album: b => { sair(); T.album(b.dataset.n === undefined ? undefined : +b.dataset.n); }, colecao: b => T.colecao(b.dataset.q), turma: b => T.turma(b.dataset.n === undefined ? 0 : +b.dataset.n), cara() { if (T.cara() === 'mary') SOM.toca('latido', 0, .7); }, opcoes: b => T.opcoes(b.dataset.n), rede: sortearRede,
     fase: b => jogar(+b.dataset.n), longe() { SOM.toca('nao'); }, dump: b => T.dump(+b.dataset.n), proxima: segue, segue,
     fala() { if (!T.passo()) ACOES.pular(); }, pular() { T.viu(); segue(); }, enfim() { S.d.vistos.pg = 1; S.gravar(); T.enfim(); SOM.toca('premio'); setTimeout(() => SOM.toca('latido'), 300); },
     /* rever pelo álbum: quando a fila acaba, volta para ele */
